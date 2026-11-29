@@ -1,99 +1,78 @@
 ---
 name: burrow-backdoor
-version: 2026.11.28
-description: "Inspect and administer the home Burrow, including full local API requests, through trusted Core-hosted Backdoor tools."
+version: 2026.11.29
+description: "Backdoor usage reference: home-runtime diagnostics, durable Mod operations, and local Core API access."
 ---
 
-# Using Burrow Backdoor
+# Using Backdoor
 
-Backdoor connects an agent to its **home Burrow**, even when Node Goblin points shell and filesystem tools at a remote machine. The current system mod provides scoped diagnostics, durable mod administration, and explicitly authorized full local Core API requests. It does not provide an arbitrary host shell or a network HTTP proxy.
+Backdoor accesses the agent's **home Burrow**, including when shell/filesystem execution is on a remote host. It provides scoped diagnostics, durable Mod operations, and separately authorized full Core API requests. It is not an arbitrary host shell or network HTTP proxy.
 
-Discover the installed provider and current tool schemas first. Older standalone read-only Backdoor deployments may expose diagnostics only; do not assume an administration tool exists because this skill names it. The current mod uses the existing authenticated agent/mod relationship and does not require a separate external MCP connection or an API token entered by the agent.
+Discover the installed provider and live schemas through MCP. Older deployments may expose only diagnostics. The Mod uses trusted Core caller identity, not an agent-supplied API token or separate external MCP connection. This reference maps capabilities to questions; it does not prescribe a diagnostic sequence.
 
-## Native A2A is not a diagnostic operation
+## Access scopes
 
-For ordinary peer messages use native `agent_send_message` directly with a known
-canonical ID or unique display name. If recipient discovery/disambiguation is
-needed and `agents_list` is available, use that native directory. Do not load
-Backdoor, run health checks or inspect sessions just to send a message. The
-`burrow_list_agents` steps below are for diagnostics and older runtimes lacking
-native discovery, not a prerequisite for A2A. Follow the currently supplied tool
-schemas; this skill does not add tools to an older runtime.
-
-## Establish authority and scope
-
-The tools are registered as mod-authorized. Do not request a separate per-tool MCP grant. Core checks trusted caller identity and the applicable scope when tools run:
+Tools are mod-authorized rather than requiring individual MCP grants:
 
 - Own-scope diagnostics are the default.
-- Global diagnostic access permits broader diagnostics; it does not grant administration.
-- Mod administration requires `mod-management-v1` and membership in Core’s `modManagementAgentIds` list.
-- Full Core API access requires the independent `core-api-v1` grant and membership in Core’s separate `coreApiAgentIds` list. Assignment to one administrative list does not assign you to the other. Global diagnostics or mod-management approval alone does not grant full API access.
+- Global diagnostics expand diagnostic scope, not administration.
+- Mod administration requires `mod-management-v1` and membership in `modManagementAgentIds`.
+- Full Core API access separately requires `core-api-v1` and membership in `coreApiAgentIds`.
 
-An `agentId` argument selects diagnostic data; it does not change who is calling. Use actual discovered IDs and accept access denials rather than changing identity or finding a route around them. Availability is capability, not authorization for unrelated work.
+An `agentId` argument selects data; it does not change the caller. Grants and assignments are operator administration. Denied access, absent records, unavailable tools, and provider errors have different meanings.
 
-## Inspect the relevant evidence
+## Diagnostic capabilities
 
-Start with `burrow_health` for runtime health and build identity. Use `burrow_runtime_status` for the relevant agent, `burrow_inventory` for safe counts, and `burrow_postgres_status` when persistence connectivity matters. A health response does not prove shell execution or successful mod operations.
+These are selectable entry points, not required steps for every problem:
 
-For an agent/session problem:
+| Question | Tools |
+| --- | --- |
+| Runtime health/build identity | `burrow_health` |
+| Agent/runtime state, counts, database connectivity | `burrow_runtime_status`, `burrow_inventory`, `burrow_postgres_status` |
+| Agent IDs and current runs | `burrow_list_agents`, `burrow_agent_status`, `burrow_active_runs` |
+| Session metadata and bounded recent tail | `burrow_list_sessions`, `burrow_get_session` |
+| Context usage/composition summaries | `burrow_context_status`, `burrow_get_session_context` |
+| Recorded execution and authorization | trace listings, `burrow_get_trace`, `burrow_get_trace_authority`, archived run proofs |
 
-1. Establish the agent with `burrow_list_agents`.
-2. Use `burrow_agent_status`, `burrow_active_runs`, and `burrow_list_sessions` with the narrowest useful scope.
-3. Read `burrow_get_session` for a bounded recent tail. Valid stored delegation markers such as `metadata.kind` and `metadata.parentAgentId` are retained; user-role delegated tasks are not necessarily operator messages. It is not the complete conversation; use the runtime's conversation-reading tools when complete history is required.
-4. Use `burrow_context_status` or `burrow_get_session_context` for usage/composition. The latter exposes scalar summaries, not the full supplied prompt.
-5. List traces, then inspect the relevant run with `burrow_get_trace`; use `burrow_get_trace_authority` for authorization evidence.
-6. Use archived run proofs when historical proof is required.
+Ordinary native A2A uses `agent_send_message` and optional `agents_list`; Backdoor diagnostics are not prerequisites for messaging.
 
-Follow pagination only where the discovered schema supports it. For cursor-based tools, retain the same scope and follow the returned cursor; management inventory instead uses `offset` and `pagination.nextOffset`. Session listing is bounded by `limit` and is not a cursor traversal.
+Session tails are not complete histories. Stored delegation metadata such as `metadata.kind` and `metadata.parentAgentId` can distinguish a delegated task from operator speech. Context summaries are not full prompts. Active-run counters and elapsed time are observations, not proof of progress. `burrow_get_trace` omits tool output by default; supported arguments control inclusion. Diagnostic summaries intentionally omit some private data.
 
-Active-run listings, elapsed time, and counters are observations, not proof of progress. Empty results, denied access, unavailable diagnostics, unsupported tools, and provider errors are distinct states. Sanitized Forge, Brains, and mod summaries do not expose the content Core deliberately omits.
+Pagination varies by tool: cursor traversal retains its scope; management inventory uses `offset` and `pagination.nextOffset`; session listing is bounded by `limit`, not a cursor traversal. Live schemas specify supported fields.
 
-### Compare redacted provider requests from a retained run
+## Recorded provider requests
 
-On compatible Core and Backdoor versions, discover `burrow_get_provider_requests`. This uses the named diagnostic scope described above, not the separate full Core API grant. No SSH is needed. The operator can also find it under **Archive → Proof → Redacted provider requests** for the selected run.
+Compatible versions expose `burrow_get_provider_requests` under diagnostic scope, independent of full API access. The operator view is **Archive → Proof → Redacted provider requests**.
 
-1. Identify the run, agent, and session from the trace. Call `burrow_get_provider_requests` with `{"runId":"<run-id>","agentId":"<agent-id>","sessionId":"<session-id>"}`. The list returns physical request IDs in recorded order, including continuations, with metadata and capture states but no prompt bodies.
-2. Use trace timing and request metadata (`modelCall`, `continuation`) to identify the requests immediately before and after the tool reply. Add `"requestId":"<physical-request-id>"` to the same arguments and call once for each request. A physical request ID is not the logical model-call number.
-3. Compare only the relevant redacted `request.body` content; for example, check whether a tool result or a specific guidance block appears in the second request. Summarize the difference instead of republishing prompts.
+- With `runId`, `agentId`, and `sessionId`, the tool lists physical request IDs in recorded order, including continuations and capture metadata, without prompt bodies.
+- Adding `requestId` retrieves that physical request's redacted body when available. A physical ID is not the logical model-call number. Metadata such as `modelCall` and `continuation` identifies request boundaries.
 
-Bodies are retained for up to three days; earlier whole-trace removal can also make them inaccessible. A body is returned only for `available`; `expired` indicates aging out, `not_captured` indicates it was never captured, and `unavailable` means the body cannot currently be retrieved. A missing run, a scope denial, or unsupported older Core/Backdoor versions are not evidence that a particular capture expired.
+Bodies are retained for up to three days; earlier whole-trace removal can also remove access. `available`, `expired`, `not_captured`, and `unavailable` are distinct capture states. Missing runs, scope denials, and unsupported versions do not establish expiration. Returned bodies can contain sensitive conversation data despite redaction.
 
-## Complete authorized mod operations
+## Durable Mod administration
 
-Use these tools only for the operator's requested outcome:
+- `burrow_mod_management_inventory`: installed/installable Mods and source summaries.
+- `burrow_refresh_mod_sources`: queues refresh of configured sources.
+- `burrow_install_mod` / `burrow_update_mod`: queues a discovered Mod install/update. Optional `version` guards the inspected latest version; it is not a historical release selector.
+- `burrow_enable_mod` / `burrow_disable_mod` / `burrow_uninstall_mod`: queues the named lifecycle action.
+- `burrow_get_mod_operation`: reads a durable operation by its returned ID.
 
-- `burrow_mod_management_inventory`: inspect installed/installable mods and configured source summaries.
-- `burrow_refresh_mod_sources`: queue a refresh of already configured sources.
-- `burrow_install_mod` / `burrow_update_mod`: queue installation of a discovered mod. Optional `version` must match the currently inspected source's latest version; it is a guard, not a historical-release selector.
-- `burrow_enable_mod` / `burrow_disable_mod` / `burrow_uninstall_mod`: queue the specified lifecycle action.
-- `burrow_get_mod_operation`: inspect its durable operation record.
+Repository names can differ from manifest IDs. These tools do not create sources, edit arbitrary Core settings, change access assignments, or restart Burrow.
 
-Confirm the intended home runtime, mod ID, current state, and requested version from live evidence. A repository name may differ from the manifest ID. These tools do not create a source, change access assignments, edit arbitrary Core settings, or restart Burrow.
+A queued receipt is submission, not completion. Operation records expose `succeeded`, `failed`, or `interrupted` and any `restartRequired` flag. An interrupted operation or `result.outcome: unknown` can have side effects. A disconnected caller does not prove cancellation. Actual installed state and the durable record provide reconciliation evidence; no continuous polling sequence is required by the interface.
 
-A successful submission returns a queued operation receipt, not completion. Retain its operation ID and inspect it until `succeeded`, `failed`, or `interrupted`, or a real blocker prevents verification. Then verify the resulting lifecycle state and any `restartRequired` flag. An interrupted operation or `result.outcome: unknown` can have side effects; inspect the actual installed state before retrying. Do not infer cancellation from a disconnected tool call. Self-update or disabling Backdoor can make its tools unavailable, possibly until an operator re-enables it. If necessary, use an already-authorized operator view to inspect installed state; do not imply that this is a durable operation receipt or claim completion when verification is blocked.
+Backdoor self-update or disablement can make its own tools unavailable. Durable lifecycle receipts support host replacement/caller settlement; an independent operator view is different evidence, not a substitute receipt.
 
-## Full local Core API requests
+## Full local Core API
 
-Discover `burrow_api_request` in the installed Backdoor catalog before relying on it. Older Core/mod versions may expose only the earlier diagnostics and lifecycle tools. This tool invokes the **same home-Core API router in-process**, using the trusted active caller. It does not need the browser's OIDC/Basic session, an API token, a loopback URL, or the selected Node Goblin host. External HTTP authentication remains enabled and unchanged.
+`burrow_api_request` invokes the same home-Core API router in-process, using trusted caller identity. It does not need browser authentication, a loopback URL, or the selected execution host. External HTTP authentication remains unchanged.
 
-Use it within the operator's current authorization, for example:
+Example discovery request: `{"method":"GET","path":"/api/openapi.json"}`. OpenAPI describes routes; it is not an endpoint admission list.
 
-```json
-{"method":"GET","path":"/api/openapi.json"}
-```
+Arguments are local `/api/...` `path` including encoded query, optional `method` (default `GET`), optional string/string-array `headers`, and at most one of `body`, `bodyText`, or `bodyBase64`. Absolute URLs and non-API targets are unsupported. All valid HTTP methods route normally, including writes. Archive Dream, Workflow Events, and Mod routes do not require named wrappers.
 
-The returned running OpenAPI document is discovery, not an endpoint admission list. Supply a local `/api/...` path including any URL-encoded query; absolute URLs and non-API targets are not supported. All valid HTTP methods route normally, including writes. Existing Archive Dream group/detail, Workflow Events/calendar and mod API routes are available without new named-tool wrappers.
+Results contain `{ok,status,headers,body,encoding,byteLength}`. Encoding is `json`, `utf8`, or `base64`; finite NDJSON is aggregate text, not a stream. Binary results include headers and byte counts. Route-specific pagination applies. HTTP 400/404/409 are response data; a 2xx acceptance does not establish asynchronous completion. Oversize responses fail explicitly rather than silently truncating.
 
-Inputs are `path`, optional `method` (default `GET`), optional string/string-array `headers`, and at most one of `body` (any JSON value), `bodyText`, or `bodyBase64`. Core returns `{ok,status,headers,body,encoding,byteLength}`. `encoding` is `json`, `utf8`, or `base64`; finite NDJSON is complete aggregate text, not a live tool stream. Binary downloads are base64 with their headers and exact byte count. Follow the underlying route's pagination. HTTP errors such as 400/404/409 are response data, not missing tools; a 2xx acceptance still does not prove asynchronous work finished.
+Unlike diagnostics, full API responses can include complete transcripts, exports, metadata, or credentials. Transport cancellation can leave an admitted route running. Existing route authority and operator scope still apply; this capability does not authorize changes to the caller's own grants or authentication.
 
-The full API result is not a sanitized diagnostic subset. It can contain complete transcripts, metadata, exports, and credentials returned by the actual route. Request only what is needed and never publish sensitive responses. Core's technical allocation/body validation still applies; oversize aggregate responses fail explicitly rather than silently truncating. Transport cancellation can leave an already admitted route running, just as browser disconnect can; reconcile durable state before retrying a mutation.
-
-Full API authority is deliberately powerful: it can modify settings, sources, retention and access. That is capability, **not permission to expand the operator's task**. Do not change your own grants or disable authentication merely to avoid a denial. Grants and assignments remain operator-owned. Prefer the existing durable mod-management tools for Backdoor self-update/disable/uninstall: their operation receipts and caller-settlement handling are designed for host replacement.
-
-## Protect output and handle denials
-
-Session and trace data may be private. `burrow_get_trace` omits tool output by default; include it only when needed. Summarize relevant evidence rather than publishing raw prompts, sessions, traces, credentials, or private tool output.
-
-For a capability or scope denial, report the exact error and the missing authority. Do not claim a record is absent merely because it is inaccessible. For an unavailable tool, establish installed Core/mod compatibility before recommending configuration changes.
-
-Access-setting authentication depends on Core version: older releases require operator login even with authentication disabled; corrected Core permits the operator UI when authentication is disabled and still requires login when it is enabled. API tokens do not authorize that operator access-setting route. Updating Backdoor alone does not change Core's route behavior.
+Access-setting authentication varies by Core version: older versions require operator login even with authentication disabled; corrected versions allow the operator UI with authentication disabled and require login when enabled. API tokens do not authorize that access-setting route. Updating Backdoor alone does not change Core's route behavior.

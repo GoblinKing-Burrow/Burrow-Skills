@@ -6,7 +6,7 @@ First check [release coverage](managed-skills.md). The historical 2026.10.19 sna
 
 ## The managed version looks old
 
-Check the [managed version and freshness rules](managed-skills.md#versions-and-freshness). The displayed Managed skill value comes from installed frontmatter, not the latest upstream release or a last-check clock. Compare revision/content metadata and producer logs. A Development app still follows the repository declared by Core or the mod; official declarations currently use Public skill content.
+Check the [managed version and freshness rules](managed-skills.md#versions-and-freshness). The displayed Managed skill value comes from installed frontmatter, not the latest upstream release or a last-check clock. Compare revision/content metadata and producer logs. A Development build can serve official declarations from a validated bundled snapshot. Builds without it follow the declared repository.
 
 Inspect `effectiveSkills` rather than concluding that an empty ordinary library or assignment list means the operating skill is absent. Do not use the ordinary **Sync now** button, import a duplicate or detach a library source to repair this separate managed root. A failed managed fetch retains the working set until a successful reconciliation; the default periodic interval is six hours.
 

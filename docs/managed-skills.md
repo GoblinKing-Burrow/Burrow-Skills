@@ -26,7 +26,7 @@ Burrow fetches these declarations from the official public skill repository and 
 
 ### Automatic refresh
 
-Burrow reconciles the desired managed set at startup, after mod lifecycle changes, and periodically. The default refresh interval is six hours; runtime configuration can change it. The implementation fetches each declaration's repository/path at `HEAD`. Official declarations currently point to the **Public** Burrow-Skills repository, even when the application or mod uses a Development build. Changing the application update channel does not rewrite these declarations. There is no publication push into the running process; the managed synchronizer pulls at its own triggers.
+Burrow reconciles the desired managed set at startup, after mod lifecycle changes, and periodically. The default refresh interval is six hours. Official declarations name the Public skill repository. Development builds with a validated bundled snapshot can satisfy those declarations at the build’s pinned skill revision; builds without that snapshot fetch the declared source. Check the installed revision and content hash.
 
 The six-hour interval is a process-local background producer, not the optional library's cron schedule. `BURROW_MANAGED_SKILL_SYNC_INTERVAL_MS` can change it, with a minimum of 60 seconds. Background schedulers must be enabled for periodic checks. No agent/model invocation is needed.
 
@@ -52,7 +52,7 @@ Managed provisioning makes instructions discoverable. The agent still explicitly
 
 A Mods card can show three different versions: **Installed** is the mod package, **Running** is the active host, and **Managed skill** is the installed instruction's frontmatter `version`. None is a last-checked timestamp. An unchanged skill label alone does not prove unchanged text or a failed update.
 
-Current public promotion source includes five official skills, including `burrow-menagerie`, and stamps them with the snapshot's plain UTC `YYYY.MM.DD` identity and validates it against `PUBLIC_RELEASE.json`. Development authoring may retain `.N` revisions. This describes promotion source behavior, not proof that a particular public snapshot has been published or pulled into your installation. Older immutable snapshots may still have earlier labels.
+Current public promotion source includes six official skills, including `burrow-menagerie` and `burrow-auditor`, and stamps them with the snapshot's plain UTC `YYYY.MM.DD` identity and validates it against `PUBLIC_RELEASE.json`. Development authoring may retain `.N` revisions. This describes promotion source behavior, not proof that a particular public snapshot has been published or pulled into your installation. Older immutable snapshots may still have earlier labels.
 
 For read-only verification, inspect `GET /api/agents/<agentId>/skills` and its **`effectiveSkills`** entries, including `owner.scope: "managed"` and `owner.readOnly: true`. The ordinary assignment ID arrays alone do not describe managed availability. Compare the declared upstream revision with the installed metadata's `revision`, `version`, `contentHash` and `synchronizedAt`. The package hash covers paths, modes and bytes; it is different from the instruction-body hash recorded by `load_skill`.
 

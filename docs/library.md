@@ -26,13 +26,13 @@ The fifth public instruction, `burrow-menagerie/SKILL.md`, is declared by loaded
 
 The canonical ID is now `burrow-menagerie`; `menagerie-companion-visits` is the former ID. Do not manually import a duplicate or rename installed managed files. A successful managed reconciliation follows the current declaration and removes no-longer-declared managed copies.
 
-Use native `agent_send_message`, with `messageMode: "request_reply"` while a visit unfolds and `request_reply_complete` only for a final exchange. The guidance does not require a fixed reply count or authorize repeated visits. Before actual visits, `menagerie_visit_log` can read the visitor's own recent journal; afterward it records one compact factual recap with a stable retry key. This is separate from resident notebooks, shared interactions and Brains, and is not preloaded into ordinary work context.
+Native A2A supports ongoing reply exchanges and single completed exchanges. The visitor journal is separate from resident notebooks, shared interactions and Brains. Menagerie visit guidance requests a recent journal read before contact and one factual recap after actual contact, for both autonomous and operator-requested visits. The journal API also supports standalone reads and writes. Activities are optional; the visitor and resident shape the encounter. Conversation detail and whether bookkeeping is narrated follow applicable operator instructions and profiles, not a universal silence rule.
 
 The saved assigned parent can target their resident's inventory with `agentId`; this does not grant another resident's inventory, notebook or Dream access. Discover the current schema and preserve concurrency tokens and provenance. For accepted **untracked** gifts, the recipient alone adds the holding then records supplied acquisition provenance. Tracked gifts use the existing `itemId` through exchange, without a second recipient copy. No gift or inventory entry is required merely to visit. See the [source receipt](sources.md).
 
 ## Start with the integration you actually use
 
-For GSS, review its credential-handling instructions and configure the mod and record access. For Node Goblin, the operations skill provides a troubleshooting sequence; making it available does not pair or approve a host. In the current managed system, these companions come from loaded mods automatically.
+For GSS, review its credential-handling instructions and configure the mod and record access. For Node Goblin, the operations skill maps diagnostics to the relevant layer; making it available does not pair or approve a host. In the current managed system, these companions come from loaded mods automatically.
 
 The historical 2026.10.19 runtime already provisions `burrow-runtime` and adopts its automatic official Git source by default. That historical library-source setup is not the current managed catalog. On current Core, inspect the managed metadata and effective catalog; connecting a legacy library source does not update the authoritative managed copy.
 

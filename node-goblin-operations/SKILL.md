@@ -1,86 +1,78 @@
 ---
 name: node-goblin-operations
-version: 2026.11.28
-description: "Operate and troubleshoot Node Goblin controller and execution hosts without confusing service health, pairing, connectivity, and execution evidence."
+version: 2026.11.29
+description: "Node Goblin usage reference: controller endpoints, Linux and Windows hosts, pairing, execution, and diagnostics."
 ---
 
-# Operating Node Goblin
+# Using Node Goblin
 
-Node Goblin connects Burrow agents to remote execution hosts. The controller mod runs inside Burrow; Mini Node Goblin runs as a systemd service on each Linux execution host.
+Node Goblin supplies remote execution endpoints to Burrow. Its controller Mod runs inside Burrow; the host gateway connects outbound to that controller. Core supplies generic execution routing. The host OS, connection, pairing, assignment, and operation results describe different boundaries, not a mandatory troubleshooting sequence.
 
-For home-Burrow diagnostics and authorized mod administration while execution is remote, use the Backdoor companion in the home runtime when available. Remote shell access does not move Burrow Core onto that execution host.
+## Controller address and host assignment
 
-Treat these as separate layers. A running service does not prove controller reachability, pairing approval, agent assignment, workspace access, or successful command execution.
+**Burrow → Node Goblin → Controller & TLS** contains the controller listener configuration. The endpoint is the **Burrow server's address and Node Goblin listener port**, not the Windows/Linux execution host's address and not the Burrow website URL. The default TLS port is **7443**; configured values can differ. A loopback bind is reachable only locally. Controller settings may require the indicated Burrow restart to apply.
 
-## Inspect before changing
+Pairing compares the current code on the host with Burrow's pending request; local confirmation and controller approval establish trust for the intended gateway. Reconnects can replace a pending code. Saved assignments select an approved gateway and an absolute workspace; assignment changes apply to subsequent turns.
 
-For a connectivity or execution problem, establish each layer in order:
+A workspace is a working directory, **not a sandbox**. Execution uses the host account's OS permissions. Connection, approval, and assignment do not by themselves prove a command succeeded. A harmless command or file read can test execution when that is the question; it is not a required step for every diagnostic request.
 
-1. Confirm the Node Goblin mod is installed and enabled in the intended Burrow runtime.
-2. Confirm the controller listener is enabled, Burrow was restarted after configuration, and the bind address/port is reachable from the host.
-3. On the execution host, run `sudo node-goblin status`.
-4. Inspect `sudo journalctl -u burrow-host-gateway.service -n 100 --no-pager` when service or connection detail is needed.
-5. Confirm the current host ID and trust/pairing state.
-6. Confirm the host appears approved and connected in Burrow.
-7. Confirm the intended agent is assigned to that host and an absolute workspace path accessible to the `burrow` service account.
-8. Verify actual execution with a harmless command or file read in a disposable workspace on a new turn.
+## Linux/systemd host commands
 
-Do not substitute one layer's evidence for another.
+The Linux package runs as the configured `burrow` service account. Its operator CLI includes:
 
-## Pair safely
+| Command | Meaning |
+| --- | --- |
+| `sudo node-goblin status` | Local service/connection information. |
+| `sudo journalctl -u burrow-host-gateway.service -n 100 --no-pager` | Recent service logs; output can contain sensitive material. |
+| `sudo node-goblin pairing-code` | Current pending pairing code. |
+| `sudo node-goblin confirm-pairing CODE` | Local confirmation of that exact code. |
+| `sudo node-goblin configure` | Saves connection configuration; does not restart an active daemon. |
+| `sudo node-goblin connect` | Starts/enables the service; does not restart an already-active daemon. |
+| `sudo node-goblin apply --restart` | Applies saved configuration by restarting the service. |
 
-For first-time pairing:
+The selected Linux release's `sudo sh deploy/update.sh` replaces the installation and explicitly restarts the service. Running it through the very gateway it replaces can interrupt the caller; local execution or an independent SSH connection avoids that dependency. Ordinary installation followed by `connect` is not an equivalent restart. Restart/update can interrupt active work, and a dropped connection does not establish that an operation stopped or was rolled back.
 
-- obtain the current pairing code from `sudo node-goblin pairing-code`;
-- compare the host and controller views through a trusted channel;
-- confirm the exact current code on the host;
-- approve only the intended host in Burrow;
-- reject unexpected requests.
+Sensitive Linux locations include `/etc/burrow-host-gateway/gateway.env` and `/var/lib/burrow-host-gateway`. The supported uninstall preserves the account, configuration, identity/trust, and operation journal; it is not a credential purge.
 
-Reconnects can create a new pairing transcript. Use the current code. If a certificate or identity changes unexpectedly, investigate and follow the documented re-pairing procedure rather than bypassing trust checks.
+## Windows x64 host
 
-Pairing grants Burrow process and filesystem access as the host's `burrow` account. A configured workspace is a working directory, not a sandbox. Use least privilege at the host OS boundary.
+The per-user **Setup.exe** bundles Node.js 24 and the graphical setup/tray manager. It runs as the signed-in, non-elevated Windows account; no separate Node installation, PowerShell commands, or open terminal is needed for normal setup. The unsigned installer may produce a SmartScreen/unknown-publisher warning; a release checksum is not a publisher signature.
 
-## Apply configuration deliberately
+The GUI accepts the Burrow controller endpoint and Gateway ID, records local consent, displays the current pairing code, and provides local confirmation. Burrow supplies controller approval and agent assignment. Pairing grants shell/filesystem access as that Windows account, not a Linux `burrow` service account.
 
-`node-goblin configure` saves settings but does not restart an already running daemon. After draining active work, apply saved changes with:
+Closing the manager window leaves it in the notification area. **Stop gateway** stops the connection and its owned work; **Exit Node Goblin** also exits the manager. **Start Node Goblin on Windows sign-in** is optional user-session startup, not a machine-wide service or availability before sign-in. A newer Setup.exe updates the application; Windows Installed Apps uninstalls it while preserving configuration, pairing identity, and history.
 
-```sh
-sudo node-goblin apply --restart
-```
+Per-user directories are `%LOCALAPPDATA%\NodeGoblin\app`, `config`, and `state`. The old foreground PowerShell launcher remains a development/compatibility path, not the normal installer.
 
-`node-goblin connect` starts/enables the service but does not restart an already-running daemon. Verify the resulting connection and a real operation rather than stopping at systemd's active state.
+Windows shell operations accept `commandShell: "powershell"` or `"cmd"` where the supplied tool schema supports it. Omitted selection uses the platform default. Paths and permissions belong to Windows, not the controller or a Linux workspace.
 
-Keep credentials and enrollment material in protected configuration, never in command arguments, URLs, chat, or logs. Treat `/etc/burrow-host-gateway/gateway.env`, `/var/lib/burrow-host-gateway`, backups, and journals as sensitive.
+### Optional desktop tool
 
-## Update and recover without duplicating side effects
+The manager's **Enable desktop for this connection** is local opt-in. Desktop access starts off and is revoked on manager restart or controller disconnect. Its visible Stop control can revoke desktop access while shell/files access continues. Lock, UAC, secure desktops, elevation, and disconnected sessions can make the input desktop unavailable; shell success is not proof of interactive desktop access.
 
-Before an update:
+`node_goblin_desktop` also requires its separate agent grant. Actions include `status`, `screenshot` (primary-display JPEG), `windows`, `inspect`, and `invoke`, using the approved `targetId` and returned window/control IDs. Screenshots can expose anything visible on the primary display and return through the attachment route, not the operation journal. Interrupted invocations are not replayable; current application state is separate evidence of their effects. Desktop controls do not restrict a separately authorized shell process as that same account.
 
-1. Drain active work.
-2. Check the outcome of any interrupted operation before retrying it.
-3. Back up protected configuration and persistent state.
-4. On the execution host, extract the selected verified release archive and run `sudo sh deploy/update.sh` from its root. This supported update path replaces the installation and explicitly restarts the service; ordinary install followed by `connect` is not an equivalent restart. Run the updater locally or through an independent SSH connection, not through the Node Goblin service it replaces.
-5. Verify the updater outcome, running version, controller connection, trust, assignment, and actual execution. Do not treat a failed update or a disconnected command as proof that the old or new service is running.
+## Diagnostic evidence by boundary
 
-A dropped connection does not prove the host operation stopped. Determine its outcome before retrying commands with side effects.
+These checks answer different questions and can be selected independently:
 
-The supported uninstall preserves the `burrow` account, configuration, identity/trust state, and operation journal. Do not claim it purges credentials or removes the controller mod.
+- Mod state: is the controller installed and loaded in the intended Burrow?
+- Listener/reachability: is the configured address/port reachable from the host?
+- Host process/logs: is the gateway running, and what error does it report?
+- Trust: does the current identity/code correspond to the intended pending/approved host?
+- Connection: is the host authenticated and connected?
+- Assignment: does the intended agent target that host and working directory?
+- Permissions: can its OS account access the requested path or process?
+- Execution: what did an actual command or file operation return?
 
-## Native Codex, Claude and Gemini minions on a Node host
+Backdoor can inspect the home Burrow while shell tools target a remote host; it is not a Node Goblin dependency. Neither service health nor an empty diagnostic result proves every other boundary is healthy. The interface requires no eight-layer inspection or fresh execution test for unrelated questions.
 
-On current releases, native Codex, Claude and Gemini minions use private interactive transports over the existing authenticated Node Goblin connection. They are not ordinary `process.exec` operations. Do not route OAuth material through shell arguments, journals or logs to imitate this transport.
+## Native minion transports
 
-The selected host needs an executable Codex CLI; the installer/updater's explicit `--with-codex` option provisions the current CLI. Claude requires a compatible installed `claude` executable; the separate explicit `--with-claude` installer option provisions it. Gemini requires a compatible `gemini` executable, provisioned by the separate explicit `--with-gemini` installer option. Provisioning one CLI does not install the other harnesses. A reported `codex.available`, `claude.available` or `gemini.available` capability establishes executable discovery only, not valid authentication, an eligible model or successful inference. Check the matching native enable flag and connection/model in effective Burrow Minion settings, including global inheritance or the agent override, and the returned spawn result. A missing capability or transport must not silently run the child on a different host.
+Compatible Node Goblin hosts provide private interactive transports for native Codex, Claude, and Gemini minions over the authenticated connection. These are not ordinary `process.exec` operations. Authentication material is carried by the private transport, not shell arguments or journals.
 
-Gemini uses its own eligible direct Google API-key connection and exact enabled model, not OAuth, Vertex, a provider pool or the parent model. It is an explicit harness choice, not a default-harness option. Its saved native session can resume only on the same host, target, connection and exact model after cleanup is confirmed; it has no portable pool handoff. Upgrading Core alone does not add the matching transport to an older Node Goblin gateway.
+Linux installer/updater options `--with-codex`, `--with-claude`, and `--with-gemini` provision the corresponding CLI independently. A reported capability establishes executable discovery, not valid authentication, eligible models, or inference. Effective Burrow Minion settings and the spawn result describe enablement and eligibility. Missing remote transport fails rather than selecting another host silently. Core updates alone do not update an older gateway's transports.
 
-These interactive processes are connection-owned and are destroyed when the controller connection closes. Their protocol/output is memory-only and not recovered through the ordinary operation journal. After a disconnect, inspect the child result and actual workspace before requesting replacement work: termination does not undo side effects already applied.
+Gemini requires an eligible direct Google API-key connection and exact enabled model, not OAuth, Vertex, or a pool. It is an explicit harness choice. Its saved native session is bound to host, target, connection, and model; no portable pool handoff is provided.
 
-## Respect the execution boundary
-
-When an agent is assigned to Node Goblin, use the runtime-provided execution target and filesystem boundary. Do not invent host IDs, workspace paths, or controller addresses. Verify mutable host state before acting.
-
-For destructive, privileged, or externally impactful commands, authorization still comes from the operator's request. Node Goblin access does not broaden scope. Use the minimum required privilege and verify the final remote outcome.
-
-
+Connection-owned interactive processes end when the connection closes. Their in-memory protocol is not recovered through the ordinary operation journal; ending a process does not undo already-applied workspace changes. A child result and workspace inspection can establish interrupted effects without assuming a replacement is required.
