@@ -20,9 +20,11 @@ The links below open the current public instruction files. Review their Git hist
 | Node Goblin operations | [node-goblin-operations/SKILL.md](https://github.com/GoblinKing-Burrow/Burrow-Skills/blob/main/node-goblin-operations/SKILL.md) | Separating service health, pairing, connectivity, assignment, and verified remote execution |
 | Menagerie companion visits | [burrow-menagerie/SKILL.md](https://github.com/GoblinKing-Burrow/Burrow-Skills/blob/main/burrow-menagerie/SKILL.md) | Native A2A visits, the visitor journal, assigned-parent inventory scope and avoiding duplicate gift records |
 
+| Burrow Auditor | [burrow-auditor/SKILL.md](https://github.com/GoblinKing-Burrow/Burrow-Skills/blob/main/burrow-auditor/SKILL.md) | Finding saved audit projects, submitting inspections and reading advisory results and evidence |
+
 ### Menagerie companion visits
 
-The fifth public instruction, `burrow-menagerie/SKILL.md`, is declared by loaded Menagerie for ordinary agents visiting their assigned resident. It does not supply resident identity or operator instructions. The public path was verified at the **10 November** snapshot; that snapshot matched the then-reviewed development body apart from the public version label. Later instruction updates can await the next public promotion. Earlier reviews' 404 results describe the old publication state. Check installed managed metadata before assuming your runtime has pulled this snapshot.
+The public companion instruction, `burrow-menagerie/SKILL.md`, is declared by loaded Menagerie for ordinary agents visiting their assigned resident. It does not supply resident identity or operator instructions. The public path was verified at the **10 November** snapshot; that snapshot matched the then-reviewed development body apart from the public version label. Later instruction updates can await the next public promotion. Earlier reviews' 404 results describe the old publication state. Check installed managed metadata before assuming your runtime has pulled this snapshot.
 
 The canonical ID is now `burrow-menagerie`; `menagerie-companion-visits` is the former ID. Do not manually import a duplicate or rename installed managed files. A successful managed reconciliation follows the current declaration and removes no-longer-declared managed copies.
 

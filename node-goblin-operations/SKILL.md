@@ -1,6 +1,6 @@
 ---
 name: node-goblin-operations
-version: 2026.11.29
+version: 2026.11.30
 description: "Node Goblin usage reference: controller endpoints, Linux and Windows hosts, pairing, execution, and diagnostics."
 ---
 
@@ -12,7 +12,7 @@ Node Goblin supplies remote execution endpoints to Burrow. Its controller Mod ru
 
 **Burrow → Node Goblin → Controller & TLS** contains the controller listener configuration. The endpoint is the **Burrow server's address and Node Goblin listener port**, not the Windows/Linux execution host's address and not the Burrow website URL. The default TLS port is **7443**; configured values can differ. A loopback bind is reachable only locally. Controller settings may require the indicated Burrow restart to apply.
 
-Pairing compares the current code on the host with Burrow's pending request; local confirmation and controller approval establish trust for the intended gateway. Reconnects can replace a pending code. Saved assignments select an approved gateway and an absolute workspace; assignment changes apply to subsequent turns.
+Pairing compares the current code on the host with Burrow's pending request; local confirmation and controller approval establish trust for the intended gateway. Reconnects can replace a pending code. The existing Agent assignments screen supports multiple hosts per agent, each with an absolute workspace, and one default. Adding a host preserves the existing default; Make default changes it explicitly. Removing the current default while other hosts remain requires choosing another default first. Assignment changes apply to subsequent turns. Core lists assigned target IDs through `runtime_context_inspect`; optional `executionTarget` on native calls selects one assigned host for that operation without switching the saved default. An unassigned or unavailable selection fails rather than executing on another host.
 
 A workspace is a working directory, **not a sandbox**. Execution uses the host account's OS permissions. Connection, approval, and assignment do not by themselves prove a command succeeded. A harmless command or file read can test execution when that is the question; it is not a required step for every diagnostic request.
 

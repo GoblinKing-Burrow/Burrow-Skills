@@ -1,6 +1,6 @@
 ---
 name: burrow-auditor
-version: 2026.11.29
+version: 2026.11.30
 description: "Auditor usage reference: project discovery, submission, result delivery, and recorded reports."
 ---
 
@@ -25,7 +25,7 @@ Submission idempotency requires the same request ID **and identical input**. A r
 
 The modes below describe delivery, not approval or required workflow:
 
-- On compatible versions, leaving `wake` unset returns a passive `waitReceiptId`. The caller can read the audit through `auditor_read`; optional native `mod_wait` can defer authorized work on that receipt. A passive receipt does not require selecting a wait.
+- With `wake` unset or `false`, the response may include a passive `waitReceiptId`. If it reports `waitUnavailable`, `auditor_read` can still read the audit with `{ "id": "<audit ID>" }`. Optional native `mod_wait` can defer authorized work on the returned wait receipt, not the audit ID. A passive receipt does not require selecting a wait.
 - `wake: true` requests report delivery through the supported wake mechanism.
 - Manual Settings runs remain Archive-only.
 

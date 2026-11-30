@@ -19,6 +19,7 @@ The dedicated managed catalog is implemented in current Core, rechecked **15 Nov
 - Loaded Burrow Backdoor declares `burrow-backdoor`.
 - Loaded Node Goblin declares `node-goblin-operations`.
 - Loaded Menagerie declares `burrow-menagerie` for ordinary agents visiting their assigned resident, not for resident identity or operator instructions.
+- Loaded Auditor declares `burrow-auditor` for project-based inspections. Its guidance describes tools and evidence, not operator acceptance policy.
 
 The current Menagerie declaration uses the canonical `burrow-menagerie` ID and public repository path. The former ID was `menagerie-companion-visits`. The canonical public instruction was verified on **10 November 2026**; that confirms upstream availability, not delivery to your installation. Let successful managed reconciliation follow the declaration rather than creating a manual duplicate or modifying managed files.
 

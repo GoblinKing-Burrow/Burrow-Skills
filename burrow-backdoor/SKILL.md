@@ -1,6 +1,6 @@
 ---
 name: burrow-backdoor
-version: 2026.11.29
+version: 2026.11.30
 description: "Backdoor usage reference: home-runtime diagnostics, durable Mod operations, and local Core API access."
 ---
 
@@ -8,7 +8,7 @@ description: "Backdoor usage reference: home-runtime diagnostics, durable Mod op
 
 Backdoor accesses the agent's **home Burrow**, including when shell/filesystem execution is on a remote host. It provides scoped diagnostics, durable Mod operations, and separately authorized full Core API requests. It is not an arbitrary host shell or network HTTP proxy.
 
-Discover the installed provider and live schemas through MCP. Older deployments may expose only diagnostics. The Mod uses trusted Core caller identity, not an agent-supplied API token or separate external MCP connection. This reference maps capabilities to questions; it does not prescribe a diagnostic sequence.
+When you need a Backdoor tool, `mcp_providers` can list providers. `mcp_capabilities` takes `{ "provider": "Mod: Backdoor" }` to display installed tools and schemas; `mcp_call` takes the provider, `mcpToolName`, and `mcpArguments` from that catalog. Older deployments may expose only diagnostics. The Mod uses trusted Core caller identity, not an agent-supplied API token or separate external MCP connection. This reference maps capabilities to questions; it does not prescribe a diagnostic sequence.
 
 ## Access scopes
 
@@ -44,7 +44,7 @@ Pagination varies by tool: cursor traversal retains its scope; management invent
 
 Compatible versions expose `burrow_get_provider_requests` under diagnostic scope, independent of full API access. The operator view is **Archive → Proof → Redacted provider requests**.
 
-- With `runId`, `agentId`, and `sessionId`, the tool lists physical request IDs in recorded order, including continuations and capture metadata, without prompt bodies.
+- With required `runId` and optional `agentId` and `sessionId` for scope, the tool lists physical request IDs in recorded order, including continuations and capture metadata, without prompt bodies.
 - Adding `requestId` retrieves that physical request's redacted body when available. A physical ID is not the logical model-call number. Metadata such as `modelCall` and `continuation` identifies request boundaries.
 
 Bodies are retained for up to three days; earlier whole-trace removal can also remove access. `available`, `expired`, `not_captured`, and `unavailable` are distinct capture states. Missing runs, scope denials, and unsupported versions do not establish expiration. Returned bodies can contain sensitive conversation data despite redaction.
