@@ -13,7 +13,7 @@ Public operating skills for Burrow and its integrations, updated independently o
 - `burrow-backdoor/SKILL.md`: home-Burrow diagnostics, durable mod administration, and explicitly authorized full local Core API requests through Backdoor.
 - `node-goblin-operations/SKILL.md`: pairing, health, updates, recovery, and remote-execution boundaries for Node Goblin.
 - `burrow-menagerie/SKILL.md`: natural companion visits for ordinary parent agents, not residents; supplied automatically while Menagerie is loaded.
-- `burrow-auditor/SKILL.md`: selectively inspect pinned targets and evaluate independent findings without mandatory approval or repair loops; supplied automatically while Auditor is loaded.
+- `burrow-auditor/SKILL.md`: inspect pinned targets, read independent findings and apply the operator-selected per-project Engineer/Strict policy without a universal approval gate; supplied automatically while Auditor is loaded.
 
 ## Install and update
 

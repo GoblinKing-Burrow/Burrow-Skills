@@ -1,21 +1,22 @@
 ---
 name: burrow-auditor
-version: 2026.11.30
+version: 2026.12.02
 description: "Auditor usage reference: project discovery, submission, result delivery, and recorded reports."
 ---
 
 # Using Auditor
 
-Auditor runs independent inspections through configured reviewers and stores original reports, verdicts, and comparisons. Availability does not require an audit. Verdicts are evidence, not Core approval requirements; this interface does not choose review, release, repair, or communication policy.
+Auditor runs independent inspections through configured reviewers and stores original reports, verdicts, and comparisons. Availability does not require an audit. Verdicts are evidence, not Core approval requirements. Compatible Auditor versions return the operator-configured project policy separately; delivery mode does not choose it.
 
 ## Discovery and submission
 
 Discover the installed Mod: Auditor catalog with `mcp_capabilities`. Its mod-authorized tools use the Mod's access rules rather than separate individual MCP grants. Live schemas describe supported fields and delivery modes.
 
-- `auditor_projects` lists configured projects and runner eligibility.
-- `auditor_submit` accepts `projectId`, `subject`, `objective`, optional `references`, and a stable `requestId`.
+- `auditor_projects` lists configured projects, their `auditMode` when supported, and runner eligibility.
+- `auditor_submit` accepts `projectId`, `subject`, `objective`, optional `references` and `snapshot` when supported, and a stable `requestId`. Strict projects require the exact snapshot/reference being inspected.
 - `auditor_list` locates existing records.
-- `auditor_read` retrieves a specific audit, original runner reports, and comparison when available.
+- `auditor_read` retrieves a specific audit, original runner reports, comparison and policy when available.
+- `auditor_decide`, when present in the live catalog, records an action (`correct`, `reaudit`, or `proceed`) and rationale for an owned final audit using `{id,requestId,action,rationale}`. It cannot authorize operator exceptions or change project settings.
 
 The subject identifies what is being inspected; the objective identifies the question. References can identify full source commits, repository locations, release artifacts/source pins, interfaces, instance versions, or authorized access. Reviewers need access to the referenced subject. A source inspection does not establish live deployment behavior.
 
@@ -35,4 +36,15 @@ If `mod_wait` is selected, its argument is the returned **wait receipt**, not th
 
 Reports are available in **Archive → Mods → Auditor** and through `auditor_read` with the audit ID. The recorded outcomes include **Pass**, **Fail**, **Inconclusive**, and **Split**. Original runner reports and a derived comparison are distinct records; a comparison failure does not erase available originals. Reports about different subjects are not equivalent inspections.
 
-A **Fail** records findings or an unsuccessful inspection, not a mandatory repair/re-audit loop. A **Pass** does not prove uninspected behavior or later changes. Findings do not authorize implementation, publication, deployment, or changes to project settings. Acceptance requirements and any follow-up belong to the applicable operator/project instructions, not the verdict label. Auditor does not prescribe when to give progress updates or how to present the answer.
+In **Engineer** mode (the default), a **Fail** records findings or an unsuccessful inspection, not a mandatory repair/re-audit loop. The engineer decides whether to correct, re-audit, or proceed and records the rationale. A **Pass** does not prove uninspected behavior or later changes. Findings do not authorize implementation, publication, deployment, or changes to project settings. Acceptance requirements and any follow-up belong to the applicable operator/project instructions, not the verdict label. Auditor does not prescribe when to give progress updates or how to present the answer.
+
+
+## Project policy on compatible Auditor versions
+
+Settings → Auditor → Projects exposes **Audit policy: Engineer / Strict**. Existing projects default to Engineer. Each new audit freezes its project mode, scope and supplied snapshot; later settings changes affect new admissions, not the existing record. Historical audits without policy metadata do not acquire a retroactive policy.
+
+`audit.policy` reports `{mode,state,mayProceed,reason}` separately from the recorded verdict and worker execution status. In Strict mode, submitted audited work remains pending while investigations/comparison run. A final PASS covers only the exact inspected snapshot and scope. FAIL, unresolved Split, Inconclusive, missing verdicts or unsuccessful inspections do not pass: correct the findings and submit the exact corrected snapshot for a subsequent PASS, or obtain an explicit operator exception. A narrow PASS on different work does not resolve the failed scope. Read the original reports; a continuation locator or boolean alone does not establish that remediation was inspected.
+
+Operator Archive actions **Record decision** and **Record exception** retain their actor/reason and exact audit/snapshot. A recorded exception permits proceeding for that audit/snapshot without rewriting its original FAIL into PASS; it does not cover future changes. Ordinary Auditor tools cannot switch modes or grant exceptions. Existing trusted administrative access remains administrative access, not a new containment boundary.
+
+Strict is an operator-selected requirement for work submitted to that project—not a requirement to audit every task, a Core tool restriction, or a universal release process. The live project/audit fields describe which policy actually applies. On older versions without these fields/tools, retain the applicable operator requirements rather than guessing a Strict gate or a PASS.
