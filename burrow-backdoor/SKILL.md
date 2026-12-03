@@ -1,6 +1,6 @@
 ---
 name: burrow-backdoor
-version: 2026.12.02
+version: 2026.12.03
 description: "Backdoor usage reference: home-runtime diagnostics, durable Mod operations, and local Core API access."
 ---
 
@@ -39,6 +39,10 @@ Ordinary native A2A uses `agent_send_message` and optional `agents_list`; Backdo
 Session tails are not complete histories. Stored delegation metadata such as `metadata.kind` and `metadata.parentAgentId` can distinguish a delegated task from operator speech. Context summaries are not full prompts. Active-run counters and elapsed time are observations, not proof of progress. `burrow_get_trace` omits tool output by default; supported arguments control inclusion. Diagnostic summaries intentionally omit some private data.
 
 Pagination varies by tool: cursor traversal retains its scope; management inventory uses `offset` and `pagination.nextOffset`; session listing is bounded by `limit`, not a cursor traversal. Live schemas specify supported fields.
+
+## Core-hosted mod job diagnostics
+
+With global diagnostic scope, `burrow_list_mod_jobs` pages the sanitized jobs for a `modId`; `burrow_get_mod_job` reads a specific record using its `modId` and `jobId`. `burrow_mod_pending_operations` reads currently pending Core capability operations for a `modId`. These are diagnostic tools, not mod administration. Their IDs are not the `operationId` returned by a Backdoor-submitted lifecycle action and read by `burrow_get_mod_operation`.
 
 ## Recorded provider requests
 

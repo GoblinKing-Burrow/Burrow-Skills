@@ -1,6 +1,6 @@
 ---
 name: burrow-auditor
-version: 2026.12.02
+version: 2026.12.03
 description: "Auditor usage reference: project discovery, submission, result delivery, and recorded reports."
 ---
 
@@ -38,6 +38,10 @@ Reports are available in **Archive → Mods → Auditor** and through `auditor_r
 
 In **Engineer** mode (the default), a **Fail** records findings or an unsuccessful inspection, not a mandatory repair/re-audit loop. The engineer decides whether to correct, re-audit, or proceed and records the rationale. A **Pass** does not prove uninspected behavior or later changes. Findings do not authorize implementation, publication, deployment, or changes to project settings. Acceptance requirements and any follow-up belong to the applicable operator/project instructions, not the verdict label. Auditor does not prescribe when to give progress updates or how to present the answer.
 
+
+### Gemini report delivery
+
+On Auditor Development 2026.12.02, a new Gemini audit asks for the original report and first-line verdict in the final response. Burrow Development 2026.12.03.1 separately preserves large reports that Gemini emits. The identically numbered Auditor Public package has the earlier prompt. A completed runner that leaves only a pointer does not establish that a report or valid verdict was delivered. The original in Archive or `auditor_read` is the record to compare against any derived comparison. Updating does not rewrite earlier stored outcomes.
 
 ## Project policy on compatible Auditor versions
 

@@ -1,6 +1,6 @@
 ---
 name: node-goblin-operations
-version: 2026.12.02
+version: 2026.12.03
 description: "Node Goblin usage reference: controller endpoints, Linux and Windows hosts, pairing, execution, and diagnostics."
 ---
 
@@ -17,6 +17,9 @@ Pairing compares the current code on the host with Burrow's pending request; loc
 A workspace is a working directory, **not a sandbox**. Execution uses the host account's OS permissions. Connection, approval, and assignment do not by themselves prove a command succeeded. A harmless command or file read can test execution when that is the question; it is not a required step for every diagnostic request.
 
 ## Linux/systemd host commands
+
+On Ubuntu, released Mini 2026.12.02 can provision system-wide Node.js 24 through signed NodeSource APT when Node is missing or unsuitable and the operator consents. A working Node.js 24 is kept. A downloaded bootstrap run directly with sudo keeps the interactive prompt usable; piping straight into `sudo sh` may prevent input. `--install-node` explicitly authorizes unattended provisioning. Other distributions and staging still require a working Node.js 24 on PATH; local pairing confirmation requires Python 3. See the [released installation guide](https://github.com/GoblinKing-Burrow/Node-Goblin/blob/v2026.12.02/docs/installation.md#install-mini-node-goblin).
+
 
 The Linux package runs as the configured `burrow` service account. Its operator CLI includes:
 
