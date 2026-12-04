@@ -1,6 +1,6 @@
 ---
 name: goblin-secret-store
-version: 2026.12.03
+version: 2026.12.04
 description: "Secret Store usage reference: assigned credential discovery, protected bindings, and access semantics."
 ---
 

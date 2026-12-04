@@ -1,6 +1,6 @@
 ---
 name: burrow-runtime
-version: 2026.12.03
+version: 2026.12.04
 description: "Burrow usage reference: context, tool discovery, execution, tasks, schedules, continuations, memory, skills, media, and agent communication."
 ---
 

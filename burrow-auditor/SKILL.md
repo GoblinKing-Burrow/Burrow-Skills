@@ -1,6 +1,6 @@
 ---
 name: burrow-auditor
-version: 2026.12.03
+version: 2026.12.04
 description: "Auditor usage reference: project discovery, submission, result delivery, and recorded reports."
 ---
 
@@ -41,7 +41,7 @@ In **Engineer** mode (the default), a **Fail** records findings or an unsuccessf
 
 ### Gemini report delivery
 
-On Auditor Development 2026.12.02, a new Gemini audit asks for the original report and first-line verdict in the final response. Burrow Development 2026.12.03.1 separately preserves large reports that Gemini emits. The identically numbered Auditor Public package has the earlier prompt. A completed runner that leaves only a pointer does not establish that a report or valid verdict was delivered. The original in Archive or `auditor_read` is the record to compare against any derived comparison. Updating does not rewrite earlier stored outcomes.
+Auditor Public 2026.12.03 asks Gemini to return the complete original report and first-line verdict in the final response. Burrow Public 2026.12.03 separately preserves large reports that Gemini actually emits. In Auditor 2026.12.02, this specific report-delivery instruction was Development-only. A completed runner that leaves only a pointer does not establish that a report or valid verdict was delivered. The originals remain available in Archive or `auditor_read` when a comparison fails, if the individual reports were delivered. Updating does not rewrite earlier stored outcomes.
 
 ## Project policy on compatible Auditor versions
 
