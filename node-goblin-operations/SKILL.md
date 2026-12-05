@@ -1,6 +1,6 @@
 ---
 name: node-goblin-operations
-version: 2026.12.04
+version: 2026.12.05
 description: "Node Goblin usage reference: controller endpoints, Linux and Windows hosts, pairing, execution, and diagnostics."
 ---
 
@@ -36,6 +36,10 @@ The Linux package runs as the configured `burrow` service account. Its operator 
 The selected Linux release's `sudo sh deploy/update.sh` replaces the installation and explicitly restarts the service. Running it through the very gateway it replaces can interrupt the caller; local execution or an independent SSH connection avoids that dependency. Ordinary installation followed by `connect` is not an equivalent restart. Restart/update can interrupt active work, and a dropped connection does not establish that an operation stopped or was rolled back.
 
 Sensitive Linux locations include `/etc/burrow-host-gateway/gateway.env` and `/var/lib/burrow-host-gateway`. The supported uninstall preserves the account, configuration, identity/trust, and operation journal; it is not a credential purge.
+
+## Optional Antigravity on a Development Linux gateway
+
+Node Goblin Development 2026.12.05 advertises official `agy` CLI availability to compatible Core releases. The Development Linux installer and updater accept the opt-in `--with-antigravity` flag. A separately installed official CLI needs to be visible to the gateway service account. The operator connects the Google account in Burrow’s Models settings, not on each gateway. This runner needs a trusted assigned Linux gateway; follow-ups stay on the admitted host and native session. CLI availability does not prove successful account authentication or inference. Public Node Goblin 2026.12.04 and Windows gateways do not offer this path.
 
 ## Windows x64 host
 

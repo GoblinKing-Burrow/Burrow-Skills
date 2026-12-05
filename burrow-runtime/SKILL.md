@@ -1,6 +1,6 @@
 ---
 name: burrow-runtime
-version: 2026.12.04
+version: 2026.12.05
 description: "Burrow usage reference: context, tool discovery, execution, tasks, schedules, continuations, memory, skills, media, and agent communication."
 ---
 
@@ -137,6 +137,8 @@ Current harnesses include `burrow`, `codex`, `claude`, and `gemini`. Omission us
 An omitted model uses the configured default, or the actual parent model for unconfigured Burrow Minions. An unlocked explicit model must be eligible on the applicable connection/pool. Locked mismatches and unavailable models return errors rather than silently changing models. Native harnesses require compatible executables and their own supported authentication; catalog eligibility alone is not successful inference.
 
 Minion target validation and execution use the selected assignment; explicit `executionTarget` takes precedence over a compatibility profile host. Native minions execute on the selected host and require that host's harness capability and transport. Follow-ups retain admitted host/session/model routing. Codex/Claude support their documented portable-checkpoint account handoff; Gemini retains its same-host, same-model native session and direct Google API-key connection. Missing or unreconciled continuation state returns a blocker rather than replaying historical actions automatically. Depth limits use runtime-owned lineage and can remove further spawn capability.
+
+On compatible Development builds (2026.12.05.1 and later), `antigravity` is an explicit native Minion harness. It uses a named Google Antigravity connection and an exact enabled text model from the official CLI catalog. The connection is not eligible for regular chat, the `burrow` harness, or Forge. Follow-ups keep the original host, workspace, connection, model, and Google account; unavailable capabilities or incompatible session pins do not fall back to another route.
 
 Detailed eligibility, lock, transport, and continuation errors are returned by the installed harness. Activity labels and final prose are distinct from tool receipts and changed-file evidence.
 
