@@ -1,6 +1,6 @@
 ---
 name: node-goblin-operations
-version: 2026.12.05
+version: 2026.12.06
 description: "Node Goblin usage reference: controller endpoints, Linux and Windows hosts, pairing, execution, and diagnostics."
 ---
 
@@ -37,9 +37,9 @@ The selected Linux release's `sudo sh deploy/update.sh` replaces the installatio
 
 Sensitive Linux locations include `/etc/burrow-host-gateway/gateway.env` and `/var/lib/burrow-host-gateway`. The supported uninstall preserves the account, configuration, identity/trust, and operation journal; it is not a credential purge.
 
-## Optional Antigravity on a Development Linux gateway
+## Optional Antigravity on a Linux gateway
 
-Node Goblin Development 2026.12.05 advertises official `agy` CLI availability to compatible Core releases. The Development Linux installer and updater accept the opt-in `--with-antigravity` flag. A separately installed official CLI needs to be visible to the gateway service account. The operator connects the Google account in Burrow’s Models settings, not on each gateway. This runner needs a trusted assigned Linux gateway; follow-ups stay on the admitted host and native session. CLI availability does not prove successful account authentication or inference. Public Node Goblin 2026.12.04 and Windows gateways do not offer this path.
+Node Goblin Public and Development 2026.12.05 advertises official `agy` CLI availability to compatible Core releases. The Linux installer and updater accept the opt-in `--with-antigravity` flag. A separately installed official CLI needs to be visible to the gateway service account. The operator connects the Google account in Burrow’s Models settings, not on each gateway. This runner needs a trusted assigned Linux gateway; follow-ups stay on the admitted host and native session. CLI availability does not prove successful account authentication or inference. Use Burrow Public 2026.12.05 or compatible Development. Earlier Public Node Goblin builds through 2026.12.04 and Windows gateways do not offer this path.
 
 ## Windows x64 host
 
