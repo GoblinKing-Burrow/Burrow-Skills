@@ -19,8 +19,9 @@ The links below open the current public instruction files. Review their Git hist
 | Burrow Backdoor | [burrow-backdoor/SKILL.md](https://github.com/GoblinKing-Burrow/Burrow-Skills/blob/main/burrow-backdoor/SKILL.md) | Home-Burrow diagnostics, durable mod administration, and separately authorized full Core API requests |
 | Node Goblin operations | [node-goblin-operations/SKILL.md](https://github.com/GoblinKing-Burrow/Burrow-Skills/blob/main/node-goblin-operations/SKILL.md) | Separating service health, pairing, connectivity, assignment, and verified remote execution |
 | Menagerie companion visits | [burrow-menagerie/SKILL.md](https://github.com/GoblinKing-Burrow/Burrow-Skills/blob/main/burrow-menagerie/SKILL.md) | Native A2A visits, the visitor journal, assigned-parent inventory scope and avoiding duplicate gift records |
-
 | Burrow Auditor | [burrow-auditor/SKILL.md](https://github.com/GoblinKing-Burrow/Burrow-Skills/blob/main/burrow-auditor/SKILL.md) | Finding saved audit projects, submitting inspections and reading advisory results and evidence |
+
+On Core builds with the compact runtime trust contract, the full runtime skill is a usage reference loaded when needed, not the permanent ordinary-chat prompt. Its presence does not grant tools or permission.
 
 ### Menagerie companion visits
 

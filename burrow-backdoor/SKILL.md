@@ -1,6 +1,6 @@
 ---
 name: burrow-backdoor
-version: 2026.12.06
+version: 2026.12.07
 description: "Backdoor usage reference: home-runtime diagnostics, durable Mod operations, and local Core API access."
 ---
 
@@ -32,13 +32,18 @@ These are selectable entry points, not required steps for every problem:
 | Agent IDs and current runs | `burrow_list_agents`, `burrow_agent_status`, `burrow_active_runs` |
 | Session metadata and bounded recent tail | `burrow_list_sessions`, `burrow_get_session` |
 | Context usage/composition summaries | `burrow_context_status`, `burrow_get_session_context` |
-| Recorded execution and authorization | trace listings, `burrow_get_trace`, `burrow_get_trace_authority`, archived run proofs |
+| Recorded execution and authorization | `burrow_list_traces`, `burrow_get_trace`, `burrow_get_trace_authority`, `burrow_list_run_proofs`, `burrow_get_run_proof` |
+| Saved-memory status and retry metadata | `burrow_brains_status`, `burrow_list_brain_memories`, `burrow_list_brain_embedding_jobs` |
+| Home-runtime metrics and installed Mods | `burrow_metrics`, `burrow_list_mods` |
+| Recorded Forge status (global diagnostics) | `burrow_list_forge_jobs`, `burrow_get_forge_job` |
 
-Ordinary native A2A uses `agent_send_message` and optional `agents_list`; Backdoor diagnostics are not prerequisites for messaging.
+Ordinary native A2A uses `agent_send_message` and optional `agents_list`; a persistent room uses the native group tools when offered. Neither path needs Backdoor discovery. Backdoor session tails and proof are inspection, not messaging or a substitute for the canonical room transcript.
 
 Session tails are not complete histories. Stored delegation metadata such as `metadata.kind` and `metadata.parentAgentId` can distinguish a delegated task from operator speech. Context summaries are not full prompts. Active-run counters and elapsed time are observations, not proof of progress. `burrow_get_trace` omits tool output by default; supported arguments control inclusion. Diagnostic summaries intentionally omit some private data.
 
 Pagination varies by tool: cursor traversal retains its scope; management inventory uses `offset` and `pagination.nextOffset`; session listing is bounded by `limit`, not a cursor traversal. Live schemas specify supported fields.
+
+Use `sessionId` to select a specific session tail. Trace detail and authority and run proof reads take a `runId`; the trace/proof lists return the recorded IDs. `burrow_get_forge_job` takes a Forge `jobId` under global diagnostic scope. These reads are not transcript exports; keep returned diagnostics private.
 
 ## Core-hosted mod job diagnostics
 
