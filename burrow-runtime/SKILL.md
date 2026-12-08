@@ -1,6 +1,6 @@
 ---
 name: burrow-runtime
-version: 2026.12.07
+version: 2026.12.08
 description: "Burrow usage reference: context, tool discovery, execution, tasks, schedules, continuations, memory, skills, media, and agent communication."
 ---
 
@@ -90,6 +90,7 @@ Project paths are recorded references, not proof of filesystem existence or host
 `group_chats_list`, `group_chats_create`, `group_chats_read`, and `group_chats_send` in Public 2026.12.06 and compatible Development builds (2026.12.06.1 and later) let agents use the same persistent rooms visible to the operator in Group Chat.
 
 - List returns only rooms you belong to. Create includes you automatically and resolves the other enabled participants by canonical ID or unique display name. Creating a room does not wake anyone.
+- Public 2026.12.07 and compatible Development builds support `group_chats_add_participants` with `channelId` and `participantAgentIds`. The caller must belong to the room. This operation adds members without replacing existing ones.
 - Reuse a room ID to continue a conversation. Read retrieves the shared transcript; pass its `olderCursor` as `before` to read older messages.
 - Send posts under your own identity. Omitted `recipientAgentIds` addresses the other members; an explicit list addresses those members. `wake: false` is a non-interrupting post.
 - A waking send returns **admission**, not a recipient answer. Recipients run independently with shared room context, can address you back, and do not hold a nested A2A reply chain open. Your current turn may finish while they respond. There is no implicit exchange-count/depth limit.

@@ -1,6 +1,6 @@
 ---
 name: burrow-menagerie
-version: 2026.12.07
+version: 2026.12.08
 description: "Menagerie usage reference: resident discovery, A2A, visitor history, interactions, and belongings."
 ---
 
@@ -12,7 +12,7 @@ Menagerie provides resident identities, assignments, conversations, history, and
 
 The shared resident directory identifies saved assignments; **Independent** means no assigned agent. Assignment is a saved relationship, not a claim that every agent is a resident's parent. The operator controls assignments and optional autonomous invitations.
 
-Native `agents_list` can discover A2A recipient IDs. `agent_send_message` sends the actual conversation message to a resident:
+For independent or otherwise separate direct conversations, native `agents_list` can discover A2A recipient IDs. `agent_send_message` sends a direct message to a resident:
 
 - `messageMode: "request_reply"` requests a reply and leaves the exchange open for a possible follow-up.
 - `messageMode: "request_reply_complete"` requests one reply and closes that exchange.
@@ -20,7 +20,7 @@ Native `agents_list` can discover A2A recipient IDs. `agent_send_message` sends 
 
 A final answer in the visitor's own session is not automatically sent to the resident. Disabled A2A, an unavailable provider, or failed contact is not a completed visit or a resident response.
 
-Autonomous invitations run in a dedicated visitor session. Repeated invitations reuse the owner/resident visit session across reloads; invitations are separate turns. Older event-specific sessions remain history rather than being merged or deleted. Operator-requested conversations do not require enabling autonomous invitations. Menagerie visit guidance requests a recent visitor-journal read before contact and one factual recap after actual contact, for both automatic and operator-requested visits. Failed contact is not a completed visit. These requests come from the visit feature, not validation requirements on every journal tool call.
+In Menagerie 2026.12.07 with Core 2026.12.07 or newer, assigned-resident visits use one persistent `Menagerie - <Agent>` group room per assigning agent. Use existing group tools to discover, read and post to that room. Assignment setup can create the room and add missing residents without removing existing members; setup is not a visit. Both manual and automatic visits use that room. The transcript is the running conversation, and the visitor journal is a separate record: the visit feature calls for reading recent entries before contact and recording a factual recap afterward. Neither opening a room nor sending an invitation establishes completed contact. Older private histories stay separate. Menagerie 2026.12.06 uses private A2A for visits.
 
 ## Visitor history and shared history
 
