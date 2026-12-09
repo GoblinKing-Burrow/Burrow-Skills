@@ -1,6 +1,6 @@
 ---
 name: burrow-auditor
-version: 2026.12.08
+version: 2026.12.09
 description: "Auditor usage reference: project discovery, submission, result delivery, and recorded reports."
 ---
 
@@ -19,6 +19,8 @@ Discover the installed Mod: Auditor catalog with `mcp_capabilities`. Its mod-aut
 - `auditor_decide`, when present in the live catalog, records an action (`correct`, `reaudit`, or `proceed`) and rationale for an owned final audit using `{id,requestId,action,rationale}`. It cannot authorize operator exceptions or change project settings.
 
 The subject identifies what is being inspected; the objective identifies the question. References can identify full source commits, repository locations, release artifacts/source pins, interfaces, instance versions, or authorized access. Reviewers need access to the referenced subject. A source inspection does not establish live deployment behavior.
+
+With Auditor Public 2026.12.08 and compatible Core, agent-submitted audits may supply independent reviewers with read-only calling-thread evidence. This is not a tool argument. Archive can indicate that original operator directions were unavailable to some reviewers. An original report can explain that gap; derived comparison does not recover missing evidence.
 
 Submission idempotency requires the same request ID **and identical input**. A retry with changed input is not the same submission. A running job is not a completed report. Credentials and secrets are not suitable audit input or evidence.
 

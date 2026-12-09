@@ -1,6 +1,6 @@
 ---
 name: burrow-runtime
-version: 2026.12.08
+version: 2026.12.09
 description: "Burrow usage reference: context, tool discovery, execution, tasks, schedules, continuations, memory, skills, media, and agent communication."
 ---
 
@@ -34,6 +34,10 @@ Burrow supplies conversation history, configured profiles, workspace/project con
 - `shell_exec` runs a command on the selected host. `cwd` is an absolute existing directory. On supported Windows hosts, `commandShell` selects PowerShell or cmd.
 
 A returned error, partial output, or timeout has its own meaning: a timeout does not establish that a remote process stopped. A tool receipt establishes the operation and observations it records; it may or may not cover a broader behavioral outcome. Traces and retained run evidence provide diagnostic records of execution.
+
+### Agent Rules
+
+In Public 2026.12.08 and compatible Development builds, `AGENT_RULES` replaces `PREFERENCES`. Dream and Tiddle do not maintain Agent Rules. When offered, `agent_edit_rules` compares complete `expectedMarkdown` to the active agent’s current Agent Rules before writing replacement `markdown`. It does not edit another agent’s profile or operator `RULES`, and an Agent Rules edit is not a schedule or permission grant.
 
 ## Tool and integration discovery
 
