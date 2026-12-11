@@ -1,6 +1,6 @@
 ---
 name: burrow-auditor
-version: 2026.12.09
+version: 2026.12.11
 description: "Auditor usage reference: project discovery, submission, result delivery, and recorded reports."
 ---
 
@@ -33,6 +33,8 @@ The modes below describe delivery, not approval or required workflow:
 - Manual Settings runs remain Archive-only.
 
 If `mod_wait` is selected, its argument is the returned **wait receipt**, not the audit ID. That native call is made by itself and ends the current turn after accepted registration. Its checkpoint carries continuation context; it does not create review authority. Installed schemas determine which modes are available.
+
+On compatible Development builds, a new terminal completion above 64,000 UTF-8 JSON bytes carries only `auditId`, `readTool`, `status`, and `verdict`; use the audit ID for the full authorized detail. A pending notification indicates delivery is pending, not that the original audit needs to run again. Frozen delivery payloads are reused on retry.
 
 ## Reports and verdicts
 

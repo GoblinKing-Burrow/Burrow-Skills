@@ -1,6 +1,6 @@
 ---
 name: burrow-runtime
-version: 2026.12.09
+version: 2026.12.11
 description: "Burrow usage reference: context, tool discovery, execution, tasks, schedules, continuations, memory, skills, media, and agent communication."
 ---
 
@@ -39,6 +39,10 @@ A returned error, partial output, or timeout has its own meaning: a timeout does
 
 In Public 2026.12.08 and compatible Development builds, `AGENT_RULES` replaces `PREFERENCES`. Dream and Tiddle do not maintain Agent Rules. When offered, `agent_edit_rules` compares complete `expectedMarkdown` to the active agent’s current Agent Rules before writing replacement `markdown`. It does not edit another agent’s profile or operator `RULES`, and an Agent Rules edit is not a schedule or permission grant.
 
+### Agent-owned TOOLS.md on compatible Core
+
+When the current runtime exposes `agent_read_tools_profile`, start at `offset: 0` and use `nextOffset` for additional excerpts. Keep excerpts from the same revision. For a targeted edit, `agent_update_tools_profile` takes `expectedRevision`, `oldText`, and `newText`; include surrounding text to identify a single location. An exact retry already reflected in the document returns `already_current`. `agent_replace_tools_profile` takes the current `expectedRevision` and complete nonblank `content` for a deliberate whole-document replacement. A stale revision is not permission to overwrite. Core Development 2026.12.11.1 introduced these schemas; Public 2026.12.09 still exposes the content-only full-document update. The supplied schema distinguishes the two contracts.
+
 ## Tool and integration discovery
 
 Native tools appear directly in the current tool surface. MCP integrations and Mod tools are discovered with:
@@ -75,6 +79,8 @@ Projects can contain a description, notes, and annotated `pathEntries`:
 - On older runtimes without native project tools, with available, authorized Backdoor full Core API access, `burrow_api_request` with `{"method":"GET","path":"/api/task-board/projects"}` returns `body.projects`. Each project record includes its ID, name, description, notes, and path entries. This does not require selecting the project in chat.
 
 Project paths are recorded references, not proof of filesystem existence or host selection. Creating cards, choosing transitions, and requiring acceptance are user/project workflow choices, not prerequisites for other Burrow tools.
+
+Core Development 2026.12.11.2 exposes `prerequisiteTaskId` on native task tools. It links one task in the same project. An omitted update field preserves the link; `null` clears it. Self-links and cycles are invalid, and deleting the prerequisite clears the link. The field does not control task status or dispatch.
 
 ## Scheduled jobs
 
@@ -151,6 +157,8 @@ Development releases can include validated managed-skill snapshots selected and 
 - `request_reply` wakes the peer for a response and permits a deliberate follow-up.
 - `request_reply_complete` requests one reply, mirrors it back, and closes that exchange.
 - `deliver` persists a non-interrupting FYI.
+In Development 2026.12.09.1, a peer reply can retain sanitized model failure/recovery details and recipient execution identity alongside its decision. Use the actual receipt to distinguish a delivery from a successful reply. An unavailable saved model is not silently replaced; an agent without a saved selection can use Core’s conversational default. Do not infer completed work from dispatch or model availability.
+
 - An active incoming private exchange returns the receiving agent's final response automatically; a separate send of the same reply would duplicate it. `agent_message_reply_cycle` identifies a reciprocal request into an already-waiting exchange.
 - In a group room, messages to current members stay in the room with speaker attribution and shared history; omit `targetSessionId`. When offered, `finish_group_reply` ends a satisfied initiating turn without an extra room message.
 - Private routing follows the recipient's inbox configuration. If `a2aInDefault` is false, default routes redirect to that recipient's per-sender inbox. Explicit nondefault targets remain addressable. The receipt records the actual route.

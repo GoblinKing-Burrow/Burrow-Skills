@@ -1,6 +1,6 @@
 ---
 name: goblin-secret-store
-version: 2026.12.09
+version: 2026.12.11
 description: "Secret Store usage reference: assigned credential discovery, protected bindings, and access semantics."
 ---
 
@@ -38,6 +38,8 @@ Bindings protect normal model-visible output and command text; they do not sandb
 References are caller-, session-, conversation-, record-version-, and field-bound. Expiry, edits, restore, ACL changes, provider disablement, or restart can invalidate them. Consumption rechecks authorization; an earlier issuance is not permanent access.
 
 **Operator action:** access is revoked through the record ACL or by disabling the provider. Removing an unrelated MCP grant is not GSS revocation. These are administrative controls, not instructions for an agent to change permissions. A denial is not authorization to obtain the same secret through another route.
+
+On GSS Development 2026.12.09, an unreadable record quarantined during deleted-agent cleanup is unavailable to agent tools and already-issued references. Other records may still work. A missing record in agent discovery does not distinguish quarantine from missing assignment; only authenticated vault management can inspect quarantine. A denied reference does not authorize looking for plaintext elsewhere.
 
 ## Result meanings
 
