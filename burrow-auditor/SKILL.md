@@ -1,6 +1,6 @@
 ---
 name: burrow-auditor
-version: 2026.12.11
+version: 2026.12.12
 description: "Auditor usage reference: project discovery, submission, result delivery, and recorded reports."
 ---
 
@@ -37,6 +37,8 @@ If `mod_wait` is selected, its argument is the returned **wait receipt**, not th
 On compatible Development builds, a new terminal completion above 64,000 UTF-8 JSON bytes carries only `auditId`, `readTool`, `status`, and `verdict`; use the audit ID for the full authorized detail. A pending notification indicates delivery is pending, not that the original audit needs to run again. Frozen delivery payloads are reused on retry.
 
 ## Reports and verdicts
+
+Archive filter/cursor reads on compatible Auditor versions are live, not a frozen inventory. Incomplete inventory indicates unavailable records, not proof no audits exist. A cursor is not a grant.
 
 Reports are available in **Archive → Mods → Auditor** and through `auditor_read` with the audit ID. The recorded outcomes include **Pass**, **Fail**, **Inconclusive**, and **Split**. Original runner reports and a derived comparison are distinct records; a comparison failure does not erase available originals. Reports about different subjects are not equivalent inspections.
 

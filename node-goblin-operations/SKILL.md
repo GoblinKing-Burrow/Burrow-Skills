@@ -1,6 +1,6 @@
 ---
 name: node-goblin-operations
-version: 2026.12.11
+version: 2026.12.12
 description: "Node Goblin usage reference: controller endpoints, Linux and Windows hosts, pairing, execution, and diagnostics."
 ---
 
@@ -60,6 +60,8 @@ The manager's **Enable desktop for this connection** is local opt-in. Desktop ac
 `node_goblin_desktop` also requires its separate agent grant. Actions include `status`, `screenshot` (primary-display JPEG), `windows`, `inspect`, and `invoke`, using the approved `targetId` and returned window/control IDs. Screenshots can expose anything visible on the primary display and return through the attachment route, not the operation journal. Interrupted invocations are not replayable; current application state is separate evidence of their effects. Desktop controls do not restrict a separately authorized shell process as that same account.
 
 ## Diagnostic evidence by boundary
+
+On compatible Development gateways, UTF-8 file ranges return the next byte offset at a character boundary. A transport-truncated list, find or search is incomplete. A failed remote process result is distinct from dispatch not occurring; use the evidence returned for the selected operation.
 
 These checks answer different questions and can be selected independently:
 

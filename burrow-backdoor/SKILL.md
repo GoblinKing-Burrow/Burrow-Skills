@@ -1,6 +1,6 @@
 ---
 name: burrow-backdoor
-version: 2026.12.11
+version: 2026.12.12
 description: "Backdoor usage reference: home-runtime diagnostics, durable Mod operations, and local Core API access."
 ---
 
@@ -47,7 +47,7 @@ Use `sessionId` to select a specific session tail. Trace detail and authority an
 
 ## Core-hosted mod job diagnostics
 
-With global diagnostic scope, `burrow_list_mod_jobs` pages the sanitized jobs for a `modId`; `burrow_get_mod_job` reads a specific record using its `modId` and `jobId`. `burrow_mod_pending_operations` reads currently pending Core capability operations for a `modId`. These are diagnostic tools, not mod administration. Their IDs are not the `operationId` returned by a Backdoor-submitted lifecycle action and read by `burrow_get_mod_operation`.
+With global diagnostic scope, `burrow_list_mod_jobs` pages the sanitized jobs for a `modId`; `burrow_get_mod_job` reads a specific record using its `modId` and the exact `jobId` from the list. Backdoor 2026.12.11.1 accepts 1–80 ASCII letters, digits, `_`, `-`, `.`, or `:` for this Mod job ID (distinct from Forge job IDs). `burrow_mod_pending_operations` reads currently pending Core capability operations for a `modId`. These are diagnostic tools, not mod administration. Their IDs are not the `operationId` returned by a Backdoor-submitted lifecycle action and read by `burrow_get_mod_operation`.
 
 ## Recorded provider requests
 

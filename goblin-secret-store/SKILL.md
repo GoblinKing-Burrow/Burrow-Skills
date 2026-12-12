@@ -1,6 +1,6 @@
 ---
 name: goblin-secret-store
-version: 2026.12.11
+version: 2026.12.12
 description: "Secret Store usage reference: assigned credential discovery, protected bindings, and access semantics."
 ---
 
@@ -19,6 +19,8 @@ Discover the installed provider and live schemas through MCP:
 These are independent operations, not a required three-call sequence when the needed record and field are already known. Agent tools do not administer records, sharing, or ACLs. Tools are mod-authorized: GSS assignment supplies the access check without a separate individual MCP grant. An `id` selects a record, not a caller identity.
 
 ## Protected bindings
+
+On compatible Development builds, reference discovery can be paged. A successful empty first page, an incomplete discovery, and a denied request have different meanings. Metadata listing does not reveal a protected value or establish access at use time.
 
 A returned `protected://` reference is usable only through a compatible tool's protected-binding field. For example, after obtaining the intended GitHub token:
 

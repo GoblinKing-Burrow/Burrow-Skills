@@ -1,6 +1,6 @@
 ---
 name: burrow-runtime
-version: 2026.12.11
+version: 2026.12.12
 description: "Burrow usage reference: context, tool discovery, execution, tasks, schedules, continuations, memory, skills, media, and agent communication."
 ---
 
@@ -41,7 +41,7 @@ In Public 2026.12.08 and compatible Development builds, `AGENT_RULES` replaces `
 
 ### Agent-owned TOOLS.md on compatible Core
 
-When the current runtime exposes `agent_read_tools_profile`, start at `offset: 0` and use `nextOffset` for additional excerpts. Keep excerpts from the same revision. For a targeted edit, `agent_update_tools_profile` takes `expectedRevision`, `oldText`, and `newText`; include surrounding text to identify a single location. An exact retry already reflected in the document returns `already_current`. `agent_replace_tools_profile` takes the current `expectedRevision` and complete nonblank `content` for a deliberate whole-document replacement. A stale revision is not permission to overwrite. Core Development 2026.12.11.1 introduced these schemas; Public 2026.12.09 still exposes the content-only full-document update. The supplied schema distinguishes the two contracts.
+When the current runtime exposes `agent_read_tools_profile`, start at `offset: 0` and use `nextOffset` for additional excerpts. Keep excerpts from the same revision. For a targeted edit, `agent_update_tools_profile` takes `expectedRevision`, `oldText`, and `newText`; include surrounding text to identify a single location. An exact retry already reflected in the document returns `already_current`. `agent_replace_tools_profile` takes the current `expectedRevision` and complete nonblank `content` for a deliberate whole-document replacement. A stale revision is not permission to overwrite. Public Core 2026.12.11 includes these schemas; older Public 2026.12.09 exposes the content-only full-document update. The supplied schema distinguishes the two contracts.
 
 ## Tool and integration discovery
 
@@ -80,7 +80,7 @@ Projects can contain a description, notes, and annotated `pathEntries`:
 
 Project paths are recorded references, not proof of filesystem existence or host selection. Creating cards, choosing transitions, and requiring acceptance are user/project workflow choices, not prerequisites for other Burrow tools.
 
-Core Development 2026.12.11.2 exposes `prerequisiteTaskId` on native task tools. It links one task in the same project. An omitted update field preserves the link; `null` clears it. Self-links and cycles are invalid, and deleting the prerequisite clears the link. The field does not control task status or dispatch.
+Public Core 2026.12.11 exposes `prerequisiteTaskId` on native task tools (introduced in Development 2026.12.11.2). It links one task in the same project. An omitted update field preserves the link; `null` clears it. Self-links and cycles are invalid, and deleting the prerequisite clears the link. The field does not control task status or dispatch.
 
 ## Scheduled jobs
 
