@@ -1,6 +1,6 @@
 ---
 name: burrow-auditor
-version: 2026.12.12
+version: 2026.12.13
 description: "Auditor usage reference: project discovery, submission, result delivery, and recorded reports."
 ---
 
@@ -38,7 +38,7 @@ On compatible Development builds, a new terminal completion above 64,000 UTF-8 J
 
 ## Reports and verdicts
 
-Archive filter/cursor reads on compatible Auditor versions are live, not a frozen inventory. Incomplete inventory indicates unavailable records, not proof no audits exist. A cursor is not a grant.
+Archive filter/cursor reads on compatible Auditor versions are live, not a frozen inventory. Incomplete inventory indicates unavailable records, not proof no audits exist. A cursor is not a grant. Auditor 2026.12.12 emits fixed-size scope bindings for continuation cursors. Preserve the original filters and caller; valid older cursors remain supported within the existing input limit.
 
 Reports are available in **Archive → Mods → Auditor** and through `auditor_read` with the audit ID. The recorded outcomes include **Pass**, **Fail**, **Inconclusive**, and **Split**. Original runner reports and a derived comparison are distinct records; a comparison failure does not erase available originals. Reports about different subjects are not equivalent inspections.
 
