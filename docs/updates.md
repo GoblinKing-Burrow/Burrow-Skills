@@ -23,7 +23,7 @@ Disabling automatic sync keeps the installed content. It does not remove the sou
 
 ## Connect the existing runtime skill
 
-The historical 2026.10.19 runtime normally connects this source automatically. These steps are only for an older runtime without the dedicated managed catalog and an existing library entry without that source. A legacy library copy can coexist with a current managed copy, but the managed ID wins: connecting or syncing that library source will not update the active operating skill. For current Core, use [managed freshness checks](managed-skills.md#versions-and-freshness), not the steps below:
+These steps apply only to older installations with an existing runtime library entry. Syncing a Git import does not replace the managed runtime manual. For current Core, use [managed freshness checks](managed-skills.md#versions-and-freshness):
 
 1. Select that entry rather than importing a duplicate.
 2. Set its repository to `https://github.com/GoblinKing-Burrow/Burrow-Skills.git`, ref to `main` (or an exact commit), and path to `burrow-runtime/SKILL.md`.

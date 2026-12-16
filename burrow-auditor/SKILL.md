@@ -1,6 +1,6 @@
 ---
 name: burrow-auditor
-version: 2026.12.13
+version: 2026.12.16
 description: "Auditor usage reference: project discovery, submission, result delivery, and recorded reports."
 ---
 
@@ -20,7 +20,7 @@ Discover the installed Mod: Auditor catalog with `mcp_capabilities`. Its mod-aut
 
 The subject identifies what is being inspected; the objective identifies the question. References can identify full source commits, repository locations, release artifacts/source pins, interfaces, instance versions, or authorized access. Reviewers need access to the referenced subject. A source inspection does not establish live deployment behavior.
 
-With Auditor Public 2026.12.08 and compatible Core, agent-submitted audits may supply independent reviewers with read-only calling-thread evidence. This is not a tool argument. Archive can indicate that original operator directions were unavailable to some reviewers. An original report can explain that gap; derived comparison does not recover missing evidence.
+Auditor checks the submitted scope against configured project requirements and applicable contracts using technical evidence. Provide contract paths and exact inspection references, not conversation history. Auditor does not request private conversations. Missing chat history has no bearing on verdicts.
 
 Submission idempotency requires the same request ID **and identical input**. A retry with changed input is not the same submission. A running job is not a completed report. Credentials and secrets are not suitable audit input or evidence.
 

@@ -1,6 +1,6 @@
 ---
 name: burrow-menagerie
-version: 2026.12.13
+version: 2026.12.16
 description: "Menagerie usage reference: resident discovery, A2A, visitor history, interactions, and belongings."
 ---
 
@@ -22,6 +22,8 @@ A final answer in the visitor's own session is not automatically sent to the res
 
 In Menagerie 2026.12.07 with Core 2026.12.07 or newer, assigned-resident visits use one persistent `Menagerie - <Agent>` group room per assigning agent. Use existing group tools to discover, read and post to that room. Assignment setup can create the room and add missing residents without removing existing members; setup is not a visit. Both manual and automatic visits use that room. The transcript is the running conversation, and the visitor journal is a separate record: the visit feature calls for reading recent entries before contact and recording a factual recap afterward. Neither opening a room nor sending an invitation establishes completed contact. Older private histories stay separate. Menagerie 2026.12.06 uses private A2A for visits.
 
+An autonomous invitation runs in a dedicated owner/resident session that is reused across reloads, while the companion exchange takes place in the visit room. The owner-session receipt is not proof that the resident was contacted. Existing private sessions stay in history.
+
 ## Visitor history and shared history
 
 Room names are labels, not unique identity. Canonical owner identity, current assignment, and recorded room context help distinguish existing authorized rooms. An invitation, a room creation, and participant membership are not evidence a visit occurred.
@@ -38,6 +40,8 @@ Discover current Menagerie operations and schemas through its Mod catalog. The a
 Example visitor history read: `{"operation":"list","agentId":"<resident-id>","limit":5}`. A recap uses `operation:"record"`, the resident `agentId`, a stable `operationKey`, and `summary`; `unfinished` is optional. Trusted caller context determines the visitor. Journals are retrieved on demand, not preloaded into ordinary work context.
 
 Writes record supplied events; they do not establish that an invitation or failed contact was a completed visit. A retry uses identical input and the same stable operation key, including after interruption. A successful recorded event is not a second event on retry. No extra model pass is required to use the journal.
+
+**Development Menagerie 2026.12.14.2:** Residents can retrieve private originals with `menagerie_notebook` operation `lookup`. Set `category` to `notebook`, `inventory`, or `recent-interactions`; optionally set `entryId`. Pass `nextCursor` as `cursor` with the same filter until null, joining `jsonPart` by entry ID before parsing a complete entry. Restart on `stale_memory_cursor`. An item missing from sampled context is not necessarily missing from storage.
 
 ## Belongings and provenance
 

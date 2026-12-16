@@ -1,6 +1,6 @@
 ---
 name: burrow-runtime
-version: 2026.12.13
+version: 2026.12.16
 description: "Burrow usage reference: context, tool discovery, execution, tasks, schedules, continuations, memory, skills, media, and agent communication."
 ---
 
@@ -75,7 +75,7 @@ Projects can contain a description, notes, and annotated `pathEntries`:
 
 - A selected chat project appears under **Conversation active project** in Working Context, refreshed from its Task Board record.
 - Task Board Execute and scheduled task runs include the task's project and available description, notes, and paths. That project applies to the task run; it does not change the conversation's selected project.
-- `tasks_list` returns task records with `projectId`, not the project's notes or paths.
+- With unassigned-by-default `tasks_create`, supply `assignedAgentId` for an explicit assignment, including yourself. Check the installed tool description on older releases. `tasks_list` returns task records with `projectId`, not the project's notes or paths.
 - On older runtimes without native project tools, with available, authorized Backdoor full Core API access, `burrow_api_request` with `{"method":"GET","path":"/api/task-board/projects"}` returns `body.projects`. Each project record includes its ID, name, description, notes, and path entries. This does not require selecting the project in chat.
 
 Project paths are recorded references, not proof of filesystem existence or host selection. Creating cards, choosing transitions, and requiring acceptance are user/project workflow choices, not prerequisites for other Burrow tools.
@@ -152,7 +152,7 @@ Settings → Skills supports source preview/import, assignments, lifecycle, upda
 
 Core and loaded Mods can provision managed companion skills. These copies are read-only in the managed catalog; edits belong in their declared sources, not a duplicate manual import. Assignment and availability are distinct from stored content.
 
-Development releases can include validated managed-skill snapshots selected and pinned by release packaging. Startup publishes matching packaged copies through the existing managed mechanism without fetching private source repositories. Invalid snapshots preserve the last working copies and report failure. Public uses its declared source and normal refresh behavior. The installed catalog and source status identify which copy/version is actually available; an upstream commit alone does not establish delivery.
+Development releases can include validated managed-skill snapshots selected and pinned by release packaging. Startup publishes matching packaged copies through the existing managed mechanism without fetching private source repositories. Invalid snapshots preserve the last working copies and report failure. Public releases with a versioned runtime declaration fetch the matching public Skills tag. Operator-authored overrides with the same ID take precedence (agent, then global, then managed); removing an override reveals the next available copy. The installed catalog and source status identify which copy/version is actually available; an upstream commit alone does not establish delivery.
 
 ## Peer messages
 
@@ -167,7 +167,8 @@ In Development 2026.12.09.1, a peer reply can retain sanitized model failure/rec
 
 - An active incoming private exchange returns the receiving agent's final response automatically; a separate send of the same reply would duplicate it. `agent_message_reply_cycle` identifies a reciprocal request into an already-waiting exchange.
 - In a group room, messages to current members stay in the room with speaker attribution and shared history; omit `targetSessionId`. When offered, `finish_group_reply` ends a satisfied initiating turn without an extra room message.
-- Private routing follows the recipient's inbox configuration. If `a2aInDefault` is false, default routes redirect to that recipient's per-sender inbox. Explicit nondefault targets remain addressable. The receipt records the actual route.
+- Same-agent messages require an explicit different private session. On builds with the self-routing exception, `default` remains addressable and replies return to the source even with `a2aInDefault` off. During an incoming exchange, self-sends may only use `deliver`.
+- Private routing between different agents follows the recipient's inbox configuration. If `a2aInDefault` is false, default routes redirect to that recipient's per-sender inbox. Explicit nondefault targets remain addressable. The receipt records the actual route.
 
 Peer messaging does not spawn a minion or establish a supervisory relationship. Task assignment, peer communication, and minion execution are separate operations.
 

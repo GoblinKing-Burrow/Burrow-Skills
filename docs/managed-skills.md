@@ -27,7 +27,7 @@ Burrow fetches these declarations from the official public skill repository and 
 
 ### Automatic refresh
 
-Burrow reconciles the desired managed set at startup, after mod lifecycle changes, and periodically. The default refresh interval is six hours. Official declarations name the Public skill repository. Development builds with a validated bundled snapshot can satisfy those declarations at the build’s pinned skill revision; builds without that snapshot fetch the declared source. Check the installed revision and content hash.
+Burrow reconciles the desired managed set at startup, after mod lifecycle changes, and periodically. The default refresh interval is six hours. Official declarations name the Public skill repository. Development builds with a validated bundled snapshot can satisfy those declarations at the build’s pinned skill revision; Public releases with version-pinned runtime instructions fetch the matching Skills tag rather than following main. Other declarations follow their configured source. Check the installed revision and content hash.
 
 The six-hour interval is a process-local background producer, not the optional library's cron schedule. `BURROW_MANAGED_SKILL_SYNC_INTERVAL_MS` can change it, with a minimum of 60 seconds. Background schedulers must be enabled for periodic checks. No agent/model invocation is needed.
 
@@ -41,7 +41,7 @@ When a mod is no longer loaded, a successful reconciliation removes its no-longe
 
 ### Managed means upstream-owned
 
-Managed files are published read-only, and catalog entries identify managed ownership. They are not ordinary editable text skills or independently assignable database copies. A managed ID takes precedence over a user or agent skill with the same ID, so creating a look-alike does not override it.
+Managed files are read-only. On builds supporting operator overrides, available operator-authored skills with the same ID take precedence: agent first, then global, then managed. A workspace file wins over Settings at the same scope. An explicit agent assignment counts as agent scope even when also global. Removing the override reveals the next available copy without changing the managed source.
 
 These are ownership controls in Burrow, not a claim that a host administrator can never alter files. Keep custom procedures under distinct IDs rather than modifying runtime-managed copies.
 
