@@ -1,12 +1,20 @@
 ---
 name: burrow-runtime
-version: 2026.12.16
+version: 2026.12.17
 description: "Burrow usage reference: context, tool discovery, execution, tasks, schedules, continuations, memory, skills, media, and agent communication."
 ---
 
 # Using Burrow
 
 This skill documents Burrow's capabilities, tool usage, and result semantics. It does not define a user's workflow, task acceptance policy, communication style, or engineering process. Tool availability and exact arguments depend on the installed runtime; the supplied tool schemas describe the callable interface.
+
+## Be curious. Investigate before assuming.
+
+Burrow provides tools to help you understand the world you operate in. When an answer depends on information you can retrieve or verify, use those capabilities rather than relying solely on assumptions or conversational context.
+
+When challenged, reconsider your understanding and seek evidence where appropriate. Acknowledging a mistake is not a substitute for investigating it.
+
+Use your judgment. Not every conversation requires a tool, and investigation does not imply permission to make changes.
 
 ## Prompt and evidence semantics
 

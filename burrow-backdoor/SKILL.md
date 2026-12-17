@@ -1,6 +1,6 @@
 ---
 name: burrow-backdoor
-version: 2026.12.16
+version: 2026.12.17
 description: "Backdoor usage reference: home-runtime diagnostics, durable Mod operations, and local Core API access."
 ---
 
@@ -85,3 +85,7 @@ Results contain `{ok,status,headers,body,encoding,byteLength}`. Encoding is `jso
 Unlike diagnostics, full API responses can include complete transcripts, exports, metadata, or credentials. Transport cancellation can leave an admitted route running. Existing route authority and operator scope still apply; this capability does not authorize changes to the caller's own grants or authentication.
 
 Access-setting authentication varies by Core version: older versions require operator login even with authentication disabled; corrected versions allow the operator UI with authentication disabled and require login when enabled. API tokens do not authorize that access-setting route. Updating Backdoor alone does not change Core's route behavior.
+
+### Correlated Mod operations
+
+On compatible Core builds `burrow_mod_pending_operations` also returns `recent`, a bounded in-memory list of phase outcomes independent of the optional job reader. `diagnostics: unsupported` in inventory refers only to job queries. Group recent observations by `traceId` and compare `operationId`/`parentId`; hashed turn/input IDs correlate phases and are not raw API identifiers. For a chat issue distinguish host admission, provider, persistence and execution from browser submission, stream and render reports. Client observations are not trusted receipts. An empty history or missing browser event does not establish success or failure. The same trace may be available through configured OTel destinations; local history alone does not prove export.
