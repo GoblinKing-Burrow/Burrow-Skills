@@ -1,6 +1,6 @@
 ---
 name: burrow-runtime
-version: 2026.12.18
+version: 2026.12.19
 description: "Burrow usage reference: context, tool discovery, execution, tasks, schedules, continuations, memory, skills, media, and agent communication."
 ---
 
@@ -149,6 +149,16 @@ A workflow conclusion, review verdict, or Mod result records an external outcome
 | `brain_search` / `brain_read` / `brain_save` / `brain_update` / `brain_remove` | Persistent agent memory, explicitly retrieved rather than automatically preloaded. Updates/removals require current revision and operator direction; operator-owned records are not agent-editable. |
 
 Working and rolling continuity have configurable retention. Brain memories have no TTL; Dream-origin entries retain their derived provenance. None of these stores turns historical material into current instructions or live verification. An empty search means no matching result, not that a fact never existed.
+
+### Refining `session_search`
+
+Start with distinctive plain text. Whole phrases are case-insensitive and boundary-checked. Quotes are literal characters in the phrase, not an exact-only operator. For example, `gate 42` prefers the full phrase but can return `gateway` without `42`. Try a distinctive neighboring word or the actual joined identifier (`gate42`) if that was the spelling.
+
+On compatible builds, `retrieval.lexical` shows the normalized `phrase`, distinct `fallbackTerms`, `omittedShortTerms` and `minimumMatches`. Fallback tokens start with an ASCII letter or digit and can continue with letters a–z, digits, dots, underscores or hyphens after lowercasing. Only tokens of at least three characters count. One retained term requires one substring; two or more require any two distinct substrings, not necessarily in order. With none, unrelated entries can qualify. Short tokens still matter to the full phrase.
+
+Check each `matchType`: `exact_phrase`, `substring`, `unfiltered` (no lexical requirement), or `semantic`. A `+semantic` suffix means both routes found the entry. Hybrid retrieval does not mean every hit is semantic. A match can be outside the snippet or in indexed fields such as the entry ID; check the original before quoting.
+
+Narrow by inclusive ISO timestamps, for example `{"query":"gate 42","since":"2026-04-01T00:00:00Z","until":"2026-04-01T23:59:59.999Z"}`. Use explicit offsets; date-only upper bounds denote midnight. For an expandable conversation hit, pass `sourceRef.entryId` as `sourceId` and `sourceRef.sessionId` as `sourceSessionId`, omitting the query and dates. This returns `original` by ID (`source_id`, null lexical plan). Set `neighborCount` from 0 to 3 per side for surrounding dialogue; neighbors are context, not filtered hits.
 
 `session_recall_not_ready` indicates unfinished indexing. Exact source expansion can remain available while indexing; unavailable neighbors are not a complete empty window. Lexical results can remain available when optional semantic retrieval is unavailable.
 
