@@ -1,6 +1,6 @@
 ---
 name: burrow-auditor
-version: 2026.12.21
+version: 2026.12.22
 description: "Auditor usage reference: project discovery, submission, result delivery, and recorded reports."
 ---
 

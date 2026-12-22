@@ -1,6 +1,6 @@
 ---
 name: burrow-backdoor
-version: 2026.12.21
+version: 2026.12.22
 description: "Backdoor usage reference: home-runtime diagnostics, durable Mod operations, and local Core API access."
 ---
 
@@ -73,6 +73,8 @@ A queued receipt is submission, not completion. Operation records expose `succee
 Backdoor self-update or disablement can make its own tools unavailable. Durable lifecycle receipts support host replacement/caller settlement; an independent operator view is different evidence, not a substitute receipt.
 
 ## Full local Core API
+
+On Public Core 2026.12.21 and later, an authorized Full Core API caller can save existing Mod auto-update consent via Core's Mod-management API. Read the running OpenAPI schema before selecting the route. This is not one of the dedicated Backdoor lifecycle tools, and saving consent does not refresh sources or start installation.
 
 `burrow_api_request` invokes the same home-Core API router in-process, using trusted caller identity. It does not need browser authentication, a loopback URL, or the selected execution host. External HTTP authentication remains unchanged.
 

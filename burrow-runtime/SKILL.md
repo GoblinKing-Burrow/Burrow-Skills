@@ -1,6 +1,6 @@
 ---
 name: burrow-runtime
-version: 2026.12.21
+version: 2026.12.22
 description: "Burrow usage reference: context, tool discovery, execution, tasks, schedules, continuations, memory, skills, media, and agent communication."
 ---
 
@@ -96,6 +96,7 @@ Public Core 2026.12.11 exposes `prerequisiteTaskId` on native task tools (introd
 
 - Prompt jobs use `jobKind: "prompt"` and `prompt`. A private prompt defaults to the current private conversation, or private `default` when created in a group without a room destination.
 - Public 2026.12.06 and compatible Development builds (2026.12.06.1 and later) accept `groupChannelId` on prompt schedules for an existing room containing the scheduled agent. The run continues shared history and posts its final there. The job wakes its owner only; an explicit room send can wake another member. The scheduled owner ends with its own final answer; `finish_group_reply` is not offered to that scheduled turn. Board-task jobs cannot target rooms. Omission on update keeps the saved destination; `null` clears it.
+- Public 2026.12.21 and compatible Development builds accept the exact existing `sessionId` of a Mod-owned private chat for a prompt job with `contextMode: "continue"`. Use this agent's session ID, not its display label; do not supply a group destination. Core checks that the session and owning Mod remain eligible and does not fall back to another chat. Task jobs do not target Mod sessions.
 - Task jobs use `jobKind: "task"`, an existing assigned `taskId`, and optional `extraInstructions`; execution uses the task's context. Missing, reassigned, non-ToDo, or already-running tasks can be skipped with a recorded reason.
 - Recurring jobs use `scheduleKind: "cron"` with a five-field cron expression. One-time jobs use `scheduleKind: "once"` and `runAt`.
 - Schedules use the operator timezone; the legacy timezone payload field is ignored. New jobs default to disabled unless explicitly enabled.
