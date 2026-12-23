@@ -1,6 +1,6 @@
 ---
 name: burrow-backdoor
-version: 2026.12.22
+version: 2026.12.23
 description: "Backdoor usage reference: home-runtime diagnostics, durable Mod operations, and local Core API access."
 ---
 

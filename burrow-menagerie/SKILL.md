@@ -1,6 +1,6 @@
 ---
 name: burrow-menagerie
-version: 2026.12.22
+version: 2026.12.23
 description: "Menagerie usage reference: resident discovery, A2A, visitor history, interactions, and belongings."
 ---
 
@@ -23,6 +23,8 @@ A final answer in the visitor's own session is not automatically sent to the res
 In Menagerie 2026.12.07 with Core 2026.12.07 or newer, assigned-resident visits use one persistent `Menagerie - <Agent>` group room per assigning agent. Use existing group tools to discover, read and post to that room. Assignment setup can create the room and add missing residents without removing existing members; setup is not a visit. Both manual and automatic visits use that room. The transcript is the running conversation, and the visitor journal is a separate record: the visit feature calls for reading recent entries before contact and recording a factual recap afterward. Neither opening a room nor sending an invitation establishes completed contact. Older private histories stay separate. Menagerie 2026.12.06 uses private A2A for visits.
 
 An autonomous invitation runs in a dedicated owner/resident session that is reused across reloads, while the companion exchange takes place in the visit room. The owner-session receipt is not proof that the resident was contacted. Existing private sessions stay in history.
+
+With matching Public Core and Menagerie 2026.12.22, the visit minimum accumulates per owner across successful work runs, across sessions and reloads. It credits the run duration Core reports, not elapsed time between runs. Failed or canceled runs, Mod-submitted external turns and resident exchanges are excluded. A chance draw resets accumulated work even if it loses; saving settings or waiting does not itself start a visit. Busy or otherwise ineligible dispatch remains distinct from completed contact.
 
 ## Visitor history and shared history
 
