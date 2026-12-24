@@ -1,6 +1,6 @@
 ---
 name: node-goblin-operations
-version: 2026.12.23
+version: 2026.12.24
 description: "Node Goblin usage reference: controller endpoints, Linux and Windows hosts, pairing, execution, and diagnostics."
 ---
 

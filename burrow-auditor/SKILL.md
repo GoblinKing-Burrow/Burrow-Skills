@@ -1,6 +1,6 @@
 ---
 name: burrow-auditor
-version: 2026.12.23
+version: 2026.12.24
 description: "Auditor usage reference: project discovery, submission, result delivery, and recorded reports."
 ---
 
@@ -15,7 +15,7 @@ Discover the installed Mod: Auditor catalog with `mcp_capabilities`. Its mod-aut
 - `auditor_projects` lists configured projects, their `auditMode` when supported, and runner eligibility.
 - `auditor_submit` accepts `projectId`, `subject`, `objective`, optional `references` and `snapshot` when supported, and a stable `requestId`. Strict projects require the exact snapshot/reference being inspected.
 - `auditor_list` locates existing records.
-- `auditor_read` retrieves a specific audit, original runner reports, comparison and policy when available. On compatible Development Auditor builds, optional `recorded: true` with the audit ID reads saved records without ordinary reconciliation; ownership checks still apply. The Auditor pinned by Public Core 2026.12.22 does not expose this option.
+- `auditor_read` retrieves a specific audit, original runner reports, comparison and policy when available. In Auditor Public 2026.12.23 and compatible builds, optional `recorded: true` with the decoded audit ID reads the exact saved record without ordinary reconciliation or starting pending comparison work; ownership checks still apply. A `[mod:burrow-auditor:audit:<encodedId>]` is a locator, not proof of access or existence. Use `auditor_read({id, recorded: true})` to inspect the actual record. The Auditor pinned by Public Core 2026.12.22 does not expose this option.
 - `auditor_decide`, when present in the live catalog, records an action (`correct`, `reaudit`, or `proceed`) and rationale for an owned final audit using `{id,requestId,action,rationale}`. It cannot authorize operator exceptions or change project settings.
 
 The subject identifies what is being inspected; the objective identifies the question. References can identify full source commits, repository locations, release artifacts/source pins, interfaces, instance versions, or authorized access. Reviewers need access to the referenced subject. A source inspection does not establish live deployment behavior.
