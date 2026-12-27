@@ -1,6 +1,6 @@
 ---
 name: burrow-auditor
-version: 2026.12.26
+version: 2026.12.27
 description: "Auditor usage reference: project discovery, submission, result delivery, and recorded reports."
 ---
 
@@ -14,7 +14,8 @@ Discover the installed Mod: Auditor catalog with `mcp_capabilities`. Its mod-aut
 
 - `auditor_projects` lists configured projects, their `auditMode` when supported, and runner eligibility.
 - `auditor_submit` accepts `projectId`, `subject`, `objective`, optional `references` and `snapshot` when supported, and a stable `requestId`. Strict projects require the exact snapshot/reference being inspected.
-- `auditor_list` locates existing records.
+- `auditor_list` locates existing caller-authorized records; optional `projectId`, `date`, `cursor`, and `limit` filter/page results. Follow `nextCursor` while `hasMore` even on an empty indexing page. If `inventoryIncomplete`, restart from the first page after storage recovers.
+- `auditor_cancel({id})` requests cancellation of an owned audit. Read the resulting audit and any retained runner evidence; a cancellation request does not establish all underlying work stopped.
 - `auditor_read` retrieves a specific audit, original runner reports, comparison and policy when available. In Auditor Public 2026.12.23 and compatible builds, optional `recorded: true` with the decoded audit ID reads the exact saved record without ordinary reconciliation or starting pending comparison work; ownership checks still apply. A `[mod:burrow-auditor:audit:<encodedId>]` is a locator, not proof of access or existence. Use `auditor_read({id, recorded: true})` to inspect the actual record. The Auditor pinned by Public Core 2026.12.22 does not expose this option.
 - `auditor_decide`, when present in the live catalog, records an action (`correct`, `reaudit`, or `proceed`) and rationale for an owned final audit using `{id,requestId,action,rationale}`. It cannot authorize operator exceptions or change project settings.
 
@@ -34,7 +35,7 @@ The modes below describe delivery, not approval or required workflow:
 
 If `mod_wait` is selected, its argument is the returned **wait receipt**, not the audit ID. That native call is made by itself and ends the current turn after accepted registration. Its checkpoint carries continuation context; it does not create review authority. Installed schemas determine which modes are available.
 
-On compatible Development builds, a new terminal completion above 64,000 UTF-8 JSON bytes carries only `auditId`, `readTool`, `status`, and `verdict`; use the audit ID for the full authorized detail. A pending notification indicates delivery is pending, not that the original audit needs to run again. Frozen delivery payloads are reused on retry.
+In Public Auditor 2026.12.11 and compatible Development builds, a new terminal completion above 64,000 UTF-8 JSON bytes carries only `auditId`, `readTool`, `status`, and `verdict`; use the audit ID for the full authorized detail. A pending notification indicates delivery is pending, not that the original audit needs to run again. Frozen delivery payloads are reused on retry.
 
 ## Reports and verdicts
 

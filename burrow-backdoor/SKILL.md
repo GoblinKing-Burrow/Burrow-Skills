@@ -1,6 +1,6 @@
 ---
 name: burrow-backdoor
-version: 2026.12.26
+version: 2026.12.27
 description: "Backdoor usage reference: home-runtime diagnostics, durable Mod operations, and local Core API access."
 ---
 
@@ -8,7 +8,7 @@ description: "Backdoor usage reference: home-runtime diagnostics, durable Mod op
 
 Backdoor accesses the agent's **home Burrow**, including when shell/filesystem execution is on a remote host. It provides scoped diagnostics, durable Mod operations, and separately authorized full Core API requests. It is not an arbitrary host shell or network HTTP proxy.
 
-When you need a Backdoor tool, `mcp_providers` can list providers. `mcp_capabilities` takes `{ "provider": "Mod: Backdoor" }` to display installed tools and schemas; `mcp_call` takes the provider, `mcpToolName`, and `mcpArguments` from that catalog. Older deployments may expose only diagnostics. The Mod uses trusted Core caller identity, not an agent-supplied API token or separate external MCP connection. This reference maps capabilities to questions; it does not prescribe a diagnostic sequence.
+When you need a Backdoor tool, `mcp_providers` can list providers. `mcp_capabilities` takes `{ "provider": "Mod: Backdoor" }` to display installed tools and schemas. Public 2026.12.26 has 36 Backdoor tools, while Core limits each capability page to at most 20; use a `query` or follow `nextCursor` as `cursor` with the same provider and filter. `mcp_call` takes `provider`, `mcpToolName`, and `mcpArguments` from that catalog. Older deployments may expose only diagnostics. The Mod uses trusted Core caller identity, not an agent-supplied API token or separate external MCP connection. This reference maps capabilities to questions; it does not prescribe a diagnostic sequence.
 
 ## Access scopes
 

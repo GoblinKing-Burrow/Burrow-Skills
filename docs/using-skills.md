@@ -1,6 +1,6 @@
 # Assign and use optional skills
 
-This page covers optional user-created or imported library skills. Core and mod-managed skills follow their own [automatic provisioning and ownership](managed-skills.md); do not import duplicates or use these controls to override managed IDs.
+This page covers optional user-created or imported library skills. Core and mod-managed skills follow their own [automatic provisioning and ownership](managed-skills.md). Do not import duplicates to provision or update managed instructions. Public 2026.12.16 and later support deliberate operator-authored same-ID overrides; use distinct IDs for unrelated procedures.
 
 Installing a skill adds it to the shared library. Assignment makes it available to an agent; loading brings its instructions into the agent's work.
 
@@ -29,7 +29,7 @@ After assigning your own skill (for example the `service-check` example in [auth
 
 > List your available skills, load `service-check`, and explain its inspection steps without changing a service.
 
-The agent can use `list_skills` to discover available entries and `load_skill` to read a selected ID. Assignment does not inject the full skill text into every prompt or guarantee use on a particular turn. The planner does not automatically select full skill bodies.
+The agent can use `list_skills` to discover available entries and `load_skill` to read a selected ID. Assignment does not inject the full skill text into every prompt or guarantee use on a particular turn. The planner does not automatically select full skill bodies. An explicit operator project association is different: in the Task Board project editor, choose **Project skills** from the existing Settings library. Core resolves enabled associated skills by their exact Settings ID on each covered project turn, rather than allowing a same-ID workspace copy to substitute for the project instruction. This does not alter ordinary agent assignments, select a host, grant authority or make the project label itself an instruction.
 
 For a real task, name the skill if you want to be explicit, state the desired result, and keep the task's authorization clear. Loading operating instructions is not evidence that the requested work succeeded; verify the actual operation separately.
 
@@ -39,6 +39,6 @@ Use skills for reusable task procedures. Use agent profile documents for agent-s
 
 ## Advanced: a different skill with the same ID
 
-On builds supporting overrides, available operator-authored skills resolve by ID in this order: agent, global, then managed. Within each operator scope, workspace files win over Settings. A dual-assigned Settings entry counts as agent-specific for that agent. A Git import does not override a managed skill. Check the effective catalog for the source actually selected. Older builds may prioritize managed IDs.
+On Public 2026.12.16 and later, available operator-authored skills resolve by ID in this order: agent, global, then managed, then other eligible library entries. Within each operator scope, workspace files win over Settings. A dual-assigned Settings entry counts as agent-specific for that agent. A Git import does not override a managed skill. Check the effective catalog for the source actually selected. Public 2026.12.13 used managed-first precedence. To intentionally customize a managed ID, create operator-owned text or a workspace skill with that exact ID and intended scope; verify the source for the selected agent. Unassigning or removing the override reveals the next eligible copy.
 
 See [source coverage](sources.md) for the catalog and explicit-loading implementation.

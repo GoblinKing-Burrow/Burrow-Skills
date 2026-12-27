@@ -1,6 +1,6 @@
 ---
 name: goblin-secret-store
-version: 2026.12.26
+version: 2026.12.27
 description: "Secret Store usage reference: assigned credential discovery, protected bindings, and access semantics."
 ---
 
@@ -20,7 +20,7 @@ These are independent operations, not a required three-call sequence when the ne
 
 ## Protected bindings
 
-On compatible Development builds, reference discovery can be paged. A successful empty first page, an incomplete discovery, and a denied request have different meanings. Metadata listing does not reveal a protected value or establish access at use time.
+Matching Public Core and GSS 2026.12.12 introduce paged reference discovery for Core's secret-reference catalog. This is separate from the ordinary `gss_list` agent tool, which still takes `{}` and has no cursor argument. A successful empty first page, an incomplete discovery, and a denied request have different meanings. Metadata listing does not reveal a protected value or establish access at use time.
 
 A returned `protected://` reference is usable only through a compatible tool's protected-binding field. For example, after obtaining the intended GitHub token:
 
@@ -41,7 +41,7 @@ References are caller-, session-, conversation-, record-version-, and field-boun
 
 **Operator action:** access is revoked through the record ACL or by disabling the provider. Removing an unrelated MCP grant is not GSS revocation. These are administrative controls, not instructions for an agent to change permissions. A denial is not authorization to obtain the same secret through another route.
 
-On GSS Development 2026.12.09, an unreadable record quarantined during deleted-agent cleanup is unavailable to agent tools and already-issued references. Other records may still work. A missing record in agent discovery does not distinguish quarantine from missing assignment; only authenticated vault management can inspect quarantine. A denied reference does not authorize looking for plaintext elsewhere.
+In Public GSS 2026.12.11 and compatible Development, an unreadable record quarantined during deleted-agent cleanup is unavailable to agent tools and already-issued references. Other records may still work. A missing record in agent discovery does not distinguish quarantine from missing assignment; only authenticated vault management can inspect quarantine. A denied reference does not authorize looking for plaintext elsewhere.
 
 ## Result meanings
 

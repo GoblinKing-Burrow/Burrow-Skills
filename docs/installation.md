@@ -1,6 +1,6 @@
 # Add optional text or Git skills
 
-This page covers optional user-created or imported library skills. Core and mod-managed skills follow their own [automatic provisioning and ownership](managed-skills.md); do not import duplicates or use these controls to override managed IDs.
+This page covers optional user-created or imported library skills. Core and mod-managed skills follow their own [automatic provisioning and ownership](managed-skills.md). Do not import duplicates to provision or update managed instructions. Public 2026.12.16 and later support deliberate operator-authored same-ID overrides; use distinct IDs for unrelated procedures.
 
 Open **Settings → Skills** in Burrow. Choose repository import when you want a maintained upstream source, or a text skill for instructions you control yourself.
 

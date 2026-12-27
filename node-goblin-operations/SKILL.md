@@ -1,6 +1,6 @@
 ---
 name: node-goblin-operations
-version: 2026.12.26
+version: 2026.12.27
 description: "Node Goblin usage reference: controller endpoints, Linux and Windows hosts, pairing, execution, and diagnostics."
 ---
 
@@ -61,7 +61,7 @@ The manager's **Enable desktop for this connection** is local opt-in. Desktop ac
 
 ## Diagnostic evidence by boundary
 
-On compatible Development gateways, UTF-8 file ranges return the next byte offset at a character boundary. A transport-truncated list, find or search is incomplete. A failed remote process result is distinct from dispatch not occurring; use the evidence returned for the selected operation.
+Public Node Goblin 2026.12.12 and compatible Development gateways return the next byte offset at a UTF-8 character boundary. Continue with `nextOffsetBytes`; an offset inside a scalar, invalid encoding, or a budget too small for one character fails rather than returning corrupted text. A transport-truncated list, find or search is incomplete. A failed remote process result is distinct from dispatch not occurring; use the evidence returned for the selected operation.
 
 These checks answer different questions and can be selected independently:
 
@@ -76,7 +76,7 @@ These checks answer different questions and can be selected independently:
 
 Backdoor can inspect the home Burrow while shell tools target a remote host; it is not a Node Goblin dependency. Neither service health nor an empty diagnostic result proves every other boundary is healthy. The interface requires no eight-layer inspection or fresh execution test for unrelated questions.
 
-**Retained output (compatible Development Core and Node Goblin):** A clipped preview is not an exit result. On the original assigned execution target, use the live `shell_exec` schema’s `outputRead` with the receipt’s operation ID, stream, and byte offset. Follow `nextOffsetBytes`. This reads existing redacted output only; it does not run the command or verify completion. An unknown outcome needs receipt reconciliation, not a new dispatch. Retention requires a negotiated scoped gateway request and can expire or become unavailable.
+**Retained output (matching Public 2026.12.16 or compatible Development Core and Node Goblin):** A clipped preview is not an exit result. On the original assigned execution target, use the live `shell_exec` schema’s `outputRead` with the receipt’s operation ID, stream, and byte offset. Follow `nextOffsetBytes`. This reads existing redacted output only; it does not run the command or verify completion. An unknown outcome needs receipt reconciliation, not a new dispatch. Retention requires a negotiated scoped gateway request and can expire or become unavailable.
 
 ## Native minion transports
 
