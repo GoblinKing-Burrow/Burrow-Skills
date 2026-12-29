@@ -1,6 +1,6 @@
 ---
 name: burrow-menagerie
-version: 2026.12.28
+version: 2026.12.29
 description: "Menagerie usage reference: resident discovery, A2A, visitor history, interactions, and belongings."
 ---
 

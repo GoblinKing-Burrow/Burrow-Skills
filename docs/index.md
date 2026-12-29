@@ -22,7 +22,7 @@ The [public repository](https://github.com/GoblinKing-Burrow/Burrow-Skills) expo
 - [Write your own](authoring.md): a small, reviewable skill with clear boundaries.
 - [Troubleshoot](troubleshooting.md): missing skills, import failures, and source conflicts.
 
-Managed-catalog and companion guidance were rechecked on **27 December 2026** against published Public **2026.12.26** and compatible Development separately. The older **2026.10.19** runtime's library adoption path is historical. See [source and coverage](sources.md) for exact tagged evidence and compatibility notes.
+Managed-catalog and companion guidance were rechecked on **28 December 2026** against published Public **2026.12.28** and compatible Development separately. The older **2026.10.19** runtime's library adoption path is historical. See [source and coverage](sources.md) for exact tagged evidence and compatibility notes.
 
 [Public skill library](https://github.com/GoblinKing-Burrow/Burrow-Skills) · [Burrow documentation](https://docs.goblin-kingdom.com/burrow/)
 

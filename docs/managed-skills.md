@@ -12,7 +12,7 @@ Bundled and Git-managed instruction text is read-only in the operator editor. Av
 
 ## Current implementation: Core and mod-managed skills
 
-The dedicated managed catalog is implemented in current Core; the [Public 2026.12.26 source](https://github.com/GoblinKing-Burrow/Burrow/blob/v2026.12.26/backend/src/managed-skills.mjs) was rechecked on **27 December 2026**. It is absent from the historical runtime revision above; verify installed capabilities rather than interpreting that older snapshot as the current release. See [source pins](sources.md).
+The dedicated managed catalog is implemented in current Core; the [Public 2026.12.28 source](https://github.com/GoblinKing-Burrow/Burrow/blob/v2026.12.28/backend/src/managed-skills.mjs) was rechecked on **28 December 2026**. It is absent from the historical runtime revision above; verify installed capabilities rather than interpreting that older snapshot as the current release. See [source pins](sources.md).
 
 - Core declares `burrow-runtime`.
 - Loaded Goblin Secret Store declares `goblin-secret-store`.
@@ -21,7 +21,7 @@ The dedicated managed catalog is implemented in current Core; the [Public 2026.1
 - Loaded Menagerie declares `burrow-menagerie` for ordinary agents visiting their assigned resident, not for resident identity or operator instructions.
 - Loaded Auditor declares `burrow-auditor` for project-based inspections. Its guidance describes tools and evidence, not operator acceptance policy.
 
-The current Menagerie declaration uses the canonical `burrow-menagerie` ID and public repository path. The former ID was `menagerie-companion-visits`. The canonical instruction was verified in [Public 2026.12.26](https://github.com/GoblinKing-Burrow/Burrow-Skills/blob/v2026.12.26/burrow-menagerie/SKILL.md); that confirms upstream availability, not delivery to your installation. Let successful managed reconciliation follow the declaration rather than creating a manual duplicate or modifying managed files.
+The current Menagerie declaration uses the canonical `burrow-menagerie` ID and public repository path. The former ID was `menagerie-companion-visits`. The canonical instruction was verified in [Public 2026.12.28](https://github.com/GoblinKing-Burrow/Burrow-Skills/blob/v2026.12.28/burrow-menagerie/SKILL.md); that confirms upstream availability, not delivery to your installation. Let successful managed reconciliation follow the declaration rather than creating a manual duplicate or modifying managed files.
 
 Burrow fetches these declarations from the official public skill repository and makes their managed copies available in agents' effective catalogs. You do not import and assign separate copies to activate this mechanism. A mod must actually load and declare the companion; merely having an old mod checkout does not establish that support.
 
@@ -53,7 +53,7 @@ Managed provisioning makes instructions discoverable. The agent still explicitly
 
 A Mods card can show three different versions: **Installed** is the mod package, **Running** is the active host, and **Managed skill** is the installed instruction's frontmatter `version`. None is a last-checked timestamp. An unchanged skill label alone does not prove unchanged text or a failed update.
 
-Public 2026.12.26's published release includes six official skill snapshots, including `burrow-menagerie` and `burrow-auditor`; the [matching Skills tag](https://github.com/GoblinKing-Burrow/Burrow-Skills/tree/v2026.12.26) stamps all six with version `2026.12.26`. Development authoring can retain its own version labels. Separately, Projeckt MisManagement provides its bundled `burrow-pm` guide within `pm_project` (`operation: "guide"`); it is not one of those six managed Skills declarations. Published content and managed refresh remain distinct; older snapshots may retain earlier labels.
+Public 2026.12.28's published release includes six official skill snapshots, including `burrow-menagerie` and `burrow-auditor`; the [matching Skills tag](https://github.com/GoblinKing-Burrow/Burrow-Skills/tree/v2026.12.28) stamps all six with version `2026.12.28`. Development authoring can retain its own version labels. Separately, Projeckt MisManagement provides its bundled `burrow-pm` guide within `pm_project` (`operation: "guide"`); it is not one of those six managed Skills declarations. Published content and managed refresh remain distinct; older snapshots may retain earlier labels.
 
 For read-only verification, inspect `GET /api/agents/<agentId>/skills` and its **`effectiveSkills`** entries, including `owner.scope: "managed"` and `owner.readOnly: true`. The ordinary assignment ID arrays alone do not describe managed availability. Compare the declared upstream revision with the installed metadata's `revision`, `version`, `contentHash` and `synchronizedAt`. The package hash covers paths, modes and bytes; it is different from the instruction-body hash recorded by `load_skill`.
 
