@@ -1,5 +1,9 @@
 # Source and coverage
 
+## 29 December 2026 — ordinary delta
+
+[Public 2026.12.29](https://github.com/GoblinKing-Burrow/Burrow/blob/v2026.12.29/PUBLIC_RELEASE.json) and the [matching Skills tag](https://github.com/GoblinKing-Burrow/Burrow-Skills/tree/v2026.12.29) confirm the previous Runtime and PM instruction corrections shipped. All six official skill bodies, the Menagerie copy and PM bundled guide match their pinned owner instruction bodies apart from publication version stamps. Backdoor's 36 tool registrations are unchanged; current Settings access forms use explicit Save changes/Discard. [Plug-Ins action-page implementation](https://github.com/GoblinKing-Burrow/Burrow-Plug/blob/v2026.12.29/server/action-pages.mjs) establishes authorized discovery cursors and exact input-schema retrieval; the new owner Runtime guidance addresses that contract. That documentation correction is not proof of a subsequent build promotion or installed refresh. No executable scripts or provider operations were run.
+
 ## 27 December 2026 — Sunday source review
 
 Reviewed the current six official skills, the Menagerie owner copy, the PM bundled guide and the nine library guides against the [published Public 2026.12.28 release](https://github.com/GoblinKing-Burrow/Burrow/releases/tag/v2026.12.28), its [tagged manifest](https://github.com/GoblinKing-Burrow/Burrow/blob/v2026.12.28/PUBLIC_RELEASE.json), the [six published skill files](https://github.com/GoblinKing-Burrow/Burrow-Skills/tree/v2026.12.28), and matching tagged runtime/Mod source. The Sunday docs-only owner corrections are present in the Public 2026.12.27 Skills and Backdoor source pins; Public 2026.12.28 retains those pins. The latest matching Development is 2026.12.28.1.

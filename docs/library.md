@@ -116,3 +116,8 @@ Likewise, a tool name in any skill is not proof that your installed version expo
 [Add an optional skill](installation.md) · [Source revisions](sources.md)
 
 
+
+
+## Paged Plug-Ins action discovery (Public 2026.12.29)
+
+The runtime tool contract in [Plug-Ins Public 2026.12.29](https://github.com/GoblinKing-Burrow/Burrow-Plug/tree/v2026.12.29) provides paged granted action summaries via `plug_actions`, exact input schema lookup by account and action IDs, and chunked large action details. Follow `nextCursor` with unchanged arguments and restart discovery on stale cursor. Use `plug_result` for already-received direct-connector result pages, never an additional `plug_call` to recover an uncertain result. Discover current tools and grants; this guidance does not install the Mod or expand an agent's authority. See [the Plug-Ins reference](https://docs.goblin-kingdom.com/burrow-plug-ins/reference/#discovery-and-direct-inventory).

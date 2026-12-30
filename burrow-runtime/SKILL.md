@@ -1,6 +1,6 @@
 ---
 name: burrow-runtime
-version: 2026.12.29
+version: 2026.12.30
 description: "Burrow usage reference: context, tool discovery, execution, tasks, schedules, continuations, memory, skills, media, and agent communication."
 ---
 
@@ -234,6 +234,10 @@ Starting with Public 2026.12.05 and Development 2026.12.05.1, `antigravity` is a
 Public 2026.12.27 and later separately allow explicit Antigravity agent and private/group conversation model selections. Select an enabled, officially discovered text model on a signed-in connection; exact CLI slug determines effort (set effort Off, with no Auto, temperature, thinking or persistent mode). Core runs an official ACP prompt in a private temporary profile and workspace, while Burrow retains chat history and offers reviewed tools through a private MCP bridge with normal authorization and execution routing. This path is text-only, not a direct API adapter or implicit default. It still cannot supply Forge, Mod-owned identities or generic `burrow` Minion inheritance; configure a separate eligible direct model for a Burrow Minion. The explicit Antigravity Minion harness is unchanged. An unavailable explicit model/account fails without switching; a stopped or failed prompt is not automatically replayed. ACP invocation-level usage is known only when a complete reconciled usage receipt exists.
 
 Detailed eligibility, lock, transport, and continuation errors are returned by the installed harness. Activity labels and final prose are distinct from tool receipts and changed-file evidence.
+
+## Plug-ins action discovery
+
+With Public Plug-Ins 2026.12.29 or a compatible Mod exposing these tools, use `plug_actions` to find granted action summaries for the exact account. Filter by `app`, `accountId` or `query`. Follow `nextCursor` using the same arguments plus `cursor` until null. For full inputs use `plug_actions({accountId,action})` with the exact IDs and no query; concatenate ordered `actionJsonChunk` strings and parse once if details span pages. On `cursor_invalid` restart discovery without the cursor, never repeat execution to recover a page. Discovery is read-only and does not grant an action. Use `plug_call` only for one authorized action on the saved account. For a received direct-connector `nextPage`, use `plug_result` with the original account/action, `resultId` and requested page; a new `plug_call` dispatches again. An unresolved result is not proof of success or failure: check the destination before replaying external work. These tools are offered only when the Mod and caller grant permit them.
 
 ## Forge media and Gallery
 
