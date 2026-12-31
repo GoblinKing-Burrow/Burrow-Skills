@@ -53,7 +53,7 @@ Managed provisioning makes instructions discoverable. The agent still explicitly
 
 A Mods card can show three different versions: **Installed** is the mod package, **Running** is the active host, and **Managed skill** is the installed instruction's frontmatter `version`. None is a last-checked timestamp. An unchanged skill label alone does not prove unchanged text or a failed update.
 
-Public 2026.12.29's published release includes six official skill snapshots, including `burrow-menagerie` and `burrow-auditor`; the [matching Skills tag](https://github.com/GoblinKing-Burrow/Burrow-Skills/tree/v2026.12.29) stamps all six with version `2026.12.29`. Development authoring can retain its own version labels. Separately, Projeckt MisManagement provides its bundled `burrow-pm` guide within `pm_project` (`operation: "guide"`); it is not one of those six managed Skills declarations. Published content and managed refresh remain distinct; older snapshots may retain earlier labels.
+Public 2026.12.30 includes six official skill snapshots, including `burrow-menagerie` and `burrow-auditor`; the [matching Skills tag](https://github.com/GoblinKing-Burrow/Burrow-Skills/tree/v2026.12.30) stamps all six with version `2026.12.30`. Development authoring retains its own version labels. PM separately provides its bundled `burrow-pm` guide via `pm_project` (operation: "guide"), not one of the six official managed declarations. Published content and installed managed refresh remain distinct.
 
 For read-only verification, inspect `GET /api/agents/<agentId>/skills` and its **`effectiveSkills`** entries, including `owner.scope: "managed"` and `owner.readOnly: true`. The ordinary assignment ID arrays alone do not describe managed availability. Compare the declared upstream revision with the installed metadata's `revision`, `version`, `contentHash` and `synchronizedAt`. The package hash covers paths, modes and bytes; it is different from the instruction-body hash recorded by `load_skill`.
 
@@ -64,5 +64,3 @@ There is no dedicated managed-skill **Sync now** operator route. Ordinary librar
 Review the [exact public instruction files](library.md) before enabling the integration that supplies them. Revisit changes when skills refresh. An instruction file can be stale or unsuitable for your setup even when it is readable and automatically maintained. Live tool schemas and your permission boundaries remain authoritative.
 
 For your own instructions, continue to [optional text and Git skills](installation.md).
-
-

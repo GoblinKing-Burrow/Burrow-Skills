@@ -1,6 +1,6 @@
 ---
 name: burrow-runtime
-version: 2026.12.30
+version: 2026.12.31
 description: "Burrow usage reference: context, tool discovery, execution, tasks, schedules, continuations, memory, skills, media, and agent communication."
 ---
 
@@ -63,7 +63,7 @@ Native tools appear directly in the current tool surface. MCP integrations and M
 2. `mcp_capabilities` for exact tool names, access state, and argument schemas; catalogs support searching and pagination.
 3. `mcp_call` with the discovered provider, tool name, and arguments.
 
-Provider configuration, availability, authentication, and record-level access are separate. Ordinary MCP tools and grant-required Mod tools use per-agent grants. Tools registered as `mod-authorized` use the Mod's access rules instead of an extra manual MCP grant. An access denial is distinct from a missing record or unavailable provider.
+Provider configuration, availability, authentication, and record-level access are separate. Ordinary MCP tools and grant-required Mod tools use per-agent grants. Tools registered as `mod-authorized` use the Mod's access rules instead of an extra manual MCP grant. An access denial is distinct from a missing record or unavailable provider. Public 2026.12.30 rechecks live grants and the exact bound Mod/tool after replacement: Core's `mcp_provider_not_available` binding denial is distinct from a dispatched handler failure. Rediscover a changed binding; a lost reply does not establish that a call was never admitted. A fresh catalog does not expand the captured turn's permissions.
 
 ## Protected values
 
@@ -105,7 +105,7 @@ Public Core 2026.12.11 exposes `prerequisiteTaskId` on native task tools (introd
 - Recurring jobs use `scheduleKind: "cron"` with a five-field cron expression. One-time jobs use `scheduleKind: "once"` and `runAt`.
 - Schedules use the operator timezone; the legacy timezone payload field is ignored. New jobs default to disabled unless explicitly enabled.
 - A one-time job is consumed when claimed, including skipped attempts and early manual Run now.
-- `Run now` returns dispatch, not terminal completion. `scheduled_job_runs` exposes completion, failure, and skip records.
+- `Run now` returns dispatch, not terminal completion. `scheduled_job_runs` exposes completion, failure, and skip records. On restart, distinguish `scheduler_restart_missed_schedule` with no dispatch from `scheduler_restart_before_completion`: with a recorded dispatch, the outcome is unknown; without one, no dispatch was recorded. Run now starts new work and can repeat effects.
 - List/history results can return `nextCursor`, `hasMore`, `resultCount`, and `totalCount`. Continue pagination with unchanged filters. Job order is by immutable ID; run history is newest first. These are live pages, not frozen snapshots.
 
 ## Persistent group conversations
@@ -232,6 +232,8 @@ Minion target validation and execution use the selected assignment; explicit `ex
 Starting with Public 2026.12.05 and Development 2026.12.05.1, `antigravity` is an explicit native Minion harness. It uses a named Google Antigravity connection and an exact enabled text model from the official CLI catalog. Through Public 2026.12.26 this connection was native-Minions-only; from Public 2026.12.27 explicit Core agent chat is separate. It is still not eligible for the generic `burrow` harness or Forge. Follow-ups keep the original host, workspace, connection, model, and Google account; unavailable capabilities or incompatible session pins do not fall back to another route.
 
 Public 2026.12.27 and later separately allow explicit Antigravity agent and private/group conversation model selections. Select an enabled, officially discovered text model on a signed-in connection; exact CLI slug determines effort (set effort Off, with no Auto, temperature, thinking or persistent mode). Core runs an official ACP prompt in a private temporary profile and workspace, while Burrow retains chat history and offers reviewed tools through a private MCP bridge with normal authorization and execution routing. This path is text-only, not a direct API adapter or implicit default. It still cannot supply Forge, Mod-owned identities or generic `burrow` Minion inheritance; configure a separate eligible direct model for a Burrow Minion. The explicit Antigravity Minion harness is unchanged. An unavailable explicit model/account fails without switching; a stopped or failed prompt is not automatically replayed. ACP invocation-level usage is known only when a complete reconciled usage receipt exists.
+
+Public 2026.12.30 distinguishes a proven pre-dispatch rejection from a lost, cancelled or uncorrelated remote open after dispatch. `launchStatus: "unknown"`, `spawned: null`, and `sideEffectsApplied: null` mean the original process may still exist. Core does not reopen automatically and a TERM acknowledgment is not exit evidence. Codex, Claude and Antigravity have not sent the task prompt before handoff; Gemini receives the task in argv and may have executed it. A deliberate follow-up on an earlier resumable session can overlap the uncertain process. Unconfirmed established-child cleanup or stale running metadata still blocks resume. Inspect the original target and actual effects before any new dispatch.
 
 Detailed eligibility, lock, transport, and continuation errors are returned by the installed harness. Activity labels and final prose are distinct from tool receipts and changed-file evidence.
 

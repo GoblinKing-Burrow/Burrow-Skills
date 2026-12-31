@@ -2,7 +2,7 @@
 
 ## 29 December 2026 — ordinary delta
 
-[Public 2026.12.29](https://github.com/GoblinKing-Burrow/Burrow/blob/v2026.12.29/PUBLIC_RELEASE.json) and the [matching Skills tag](https://github.com/GoblinKing-Burrow/Burrow-Skills/tree/v2026.12.29) confirm the previous Runtime and PM instruction corrections shipped. All six official skill bodies, the Menagerie copy and PM bundled guide match their pinned owner instruction bodies apart from publication version stamps. Backdoor's 36 tool registrations are unchanged; current Settings access forms use explicit Save changes/Discard. [Plug-Ins action-page implementation](https://github.com/GoblinKing-Burrow/Burrow-Plug/blob/v2026.12.29/server/action-pages.mjs) establishes authorized discovery cursors and exact input-schema retrieval; the new owner Runtime guidance addresses that contract. That documentation correction is not proof of a subsequent build promotion or installed refresh. No executable scripts or provider operations were run.
+[Public 2026.12.30](https://github.com/GoblinKing-Burrow/Burrow/blob/v2026.12.30/PUBLIC_RELEASE.json) and matching [Skills tag](https://github.com/GoblinKing-Burrow/Burrow-Skills/tree/v2026.12.30) confirm previous Runtime Plug-Ins action paging corrections shipped. All six official and two bundled skill bodies match owner instructions apart from publication versions. This owner correction describes Core remote launch uncertainty, stale Mod binding denial and scheduler restart evidence, and Node Goblin private reader ownership. New instruction changes are not proof of subsequent Public promotion or installed refresh. No native application or provider operations were run.
 
 ## 27 December 2026 — Sunday source review
 
@@ -196,5 +196,3 @@ Instruction files do not carry a complete historical source-version matrix. Thei
 This is a code-grounded operator guide, not a claim that every described operation was exercised against a live installation. Application behavior depends on your installed release. The operating skills were reconciled with the public runtime and current mod implementations on 21 October 2026. Backdoor guidance now covers the system mod’s diagnostics and administrative operations; see the [compatibility note](library.md). Live schemas, permissions, and current application documentation remain authoritative.
 
 The original artwork and skills retain the [Burrow Skills repository license](https://github.com/GoblinKing-Burrow/Burrow-Skills/blob/788d634f61044f6048b2a8dbcb4613fe8a9d3703/LICENSE). The documentation does not grant additional software or data access.
-
-

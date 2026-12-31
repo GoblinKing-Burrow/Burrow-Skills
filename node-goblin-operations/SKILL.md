@@ -1,6 +1,6 @@
 ---
 name: node-goblin-operations
-version: 2026.12.30
+version: 2026.12.31
 description: "Node Goblin usage reference: controller endpoints, Linux and Windows hosts, pairing, execution, and diagnostics."
 ---
 
@@ -86,4 +86,6 @@ Linux installer/updater options `--with-codex`, `--with-claude`, and `--with-gem
 
 Gemini requires an eligible direct Google API-key connection and exact enabled model, not OAuth, Vertex, or a pool. It is an explicit harness choice. Its saved native session is bound to host, target, connection, and model; no portable pool handoff is provided.
 
-Connection-owned interactive processes end when the connection closes. Their in-memory protocol is not recovered through the ordinary operation journal; ending a process does not undo already-applied workspace changes. A child result and workspace inspection can establish interrupted effects without assuming a replacement is required.
+Matching Public Core/Node Goblin 2026.12.30 negotiate continuous-reader ownership on the single private open; absent negotiation uses the existing read mode. A lost or uncorrelated reply after dispatch leaves `spawned: null` / `launchStatus: "unknown"` rather than a proven rejection. No new open is sent to recover it. TERM acknowledgment does not prove exit or undo effects. Gemini receives the task at launch, so it may already have run; Codex, Claude and Antigravity only receive the task prompt after handoff. Check the original host and receipt before choosing replacement work.
+
+Connection-owned interactive processes are terminated on disconnect. Their in-memory protocol is not recovered through the ordinary operation journal; ending a process does not undo already-applied workspace changes. A child result and workspace inspection can establish interrupted effects without assuming a replacement is required.
