@@ -1,5 +1,9 @@
 # Source and coverage
 
+## 31 December 2026 — ordinary delta
+
+[Public 2026.12.31](https://github.com/GoblinKing-Burrow/Burrow/blob/v2026.12.31/PUBLIC_RELEASE.json) and the [matching Skills tag](https://github.com/GoblinKing-Burrow/Burrow-Skills/tree/v2026.12.31) confirm previous Runtime, Node Goblin, Backdoor and Tutor owner-text corrections were promoted. Six official skill bodies match owner source apart from publication stamps; two bundled Menagerie and PM copies match exactly. All 36 Backdoor registrations and arguments remain unchanged. This review clarifies run-pinned task objectives, project skills and Full Core API task execution attribution against the tagged Core source. New owner-text edits are not part of .31 or proof of installed refresh. No runtime tests or live tool calls were made.
+
 ## 29 December 2026 — ordinary delta
 
 [Public 2026.12.30](https://github.com/GoblinKing-Burrow/Burrow/blob/v2026.12.30/PUBLIC_RELEASE.json) and matching [Skills tag](https://github.com/GoblinKing-Burrow/Burrow-Skills/tree/v2026.12.30) confirm previous Runtime Plug-Ins action paging corrections shipped. All six official and two bundled skill bodies match owner instructions apart from publication versions. This owner correction describes Core remote launch uncertainty, stale Mod binding denial and scheduler restart evidence, and Node Goblin private reader ownership. New instruction changes are not proof of subsequent Public promotion or installed refresh. No native application or provider operations were run.
