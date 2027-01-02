@@ -1,6 +1,6 @@
 ---
 name: burrow-backdoor
-version: 2027.01.01
+version: 2027.01.02
 description: "Backdoor usage reference: home-runtime diagnostics, durable Mod operations, and local Core API access."
 ---
 
@@ -85,6 +85,8 @@ Arguments are local `/api/...` `path` including encoded query, optional `method`
 Results contain `{ok,status,headers,body,encoding,byteLength}`. Encoding is `json`, `utf8`, or `base64`; finite NDJSON is aggregate text, not a stream. Binary results include headers and byte counts. Route-specific pagination applies. HTTP 400/404/409 are response data; a 2xx acceptance does not establish asynchronous completion. Oversize responses fail explicitly rather than silently truncating.
 
 Public Core 2026.12.31 requires the exact Task Board Execute route (`POST /api/task-board/tasks/<id>/execute`). Extra segments, a trailing slash or path navigation rejected by Core return 404; malformed IDs return 400 `task_id_invalid`. A valid missing ID returns HTTP 200 with `body.ok: false` and `task_not_found`; inspect the body, not only status. Admission with a running receipt is not completion. For Full Core API requests, task history’s `execution_started` records the authenticated calling agent and its session/run when present; details retain owning Mod, assigned worker, execution session and execution run. Use the worker receipt to inspect completion, not the initiator’s run.
+
+From Public Core 2027.01.01, an authorized Core API PATCH of a visible Mod-managed scheduled job returns HTTP 403 with `body.ok: false` and `scheduled_job_mod_managed`. Do not retry through a different Core path or try to override its owner: only the owning Mod’s `context.scheduler.update` may edit, pause or resume it. Read, Run now and Delete retain their existing separate eligibility and authorization checks; unavailable-owner job routes return 404.
 
 Unlike diagnostics, full API responses can include complete transcripts, exports, metadata, or credentials. Transport cancellation can leave an admitted route running. Existing route authority and operator scope still apply; this capability does not authorize changes to the caller's own grants or authentication.
 
